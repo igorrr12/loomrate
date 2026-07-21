@@ -1,5 +1,5 @@
 /* ============================================================
-   Loomrate — flagship homepage ("hx" = home experience)
+   Loomrate - flagship homepage ("hx" = home experience)
    Premium dark SaaS: oversized type, glass, aurora, parallax.
    Scoped to body.hx-home so it never touches other pages.
    Uses the global palette tokens from loomrate-enhance.css.
@@ -113,7 +113,7 @@ body.hx-home::before {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    font-family: 'Fraunces', serif;
+    font-family: 'Manrope', system-ui, sans-serif;
     font-weight: 700;
     font-size: 1.3rem;
     letter-spacing: -0.02em;
@@ -209,19 +209,8 @@ body.hx-home::before {
     margin-bottom: 1.6rem;
     box-shadow: var(--shadow);
 }
-.hx-eyebrow .pulse-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 0 var(--accent-glow);
-    animation: hxPulse 2.4s ease-out infinite;
-}
-@keyframes hxPulse {
-    0% { box-shadow: 0 0 0 0 var(--accent-glow); }
-    70% { box-shadow: 0 0 0 8px transparent; }
-    100% { box-shadow: 0 0 0 0 transparent; }
-}
 .hx-title {
-    font-family: 'Fraunces', serif;
+    font-family: 'Manrope', system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(2.7rem, 6vw, 5rem);
     line-height: 1.02;
@@ -229,24 +218,26 @@ body.hx-home::before {
     color: var(--text);
     margin-bottom: 1.4rem;
 }
-.hx-grad {
-    background: linear-gradient(110deg, var(--accent), var(--lr-accent2));
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: hxShimmer 7s ease-in-out infinite;
-}
-@keyframes hxShimmer { 0%,100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+/* Solid accent, not a shimmering gradient. Emphasis comes from colour and
+   weight; animated gradient headline text is the loudest AI-design tell. */
+.hx-grad { color: var(--accent); }
+
 .hx-sub {
     font-size: clamp(1.05rem, 1.6vw, 1.25rem);
     line-height: 1.6;
     color: var(--text-dim);
-    max-width: 33ch;
+    max-width: 42ch;
     margin-bottom: 2rem;
 }
-.hx-cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2.2rem; }
-.hx-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 1.5rem; }
+.hx-cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+/* Trust strip: its own band under the hero, not a fifth element inside it. */
+.hx-trust {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 1.1rem 2rem;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--card-border);
+}
 .hx-trust-item {
     display: inline-flex; align-items: center; gap: 0.45rem;
     font-size: 0.85rem; font-weight: 500; color: var(--text-muted);
@@ -302,7 +293,7 @@ body.hx-home::before {
 .hx-glass .result-metric-large { text-align: left; }
 .hx-glass .rate-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 .hx-glass .rate-val {
-    font-family: 'Fraunces', serif;
+    font-family: 'Manrope', system-ui, sans-serif;
     font-size: clamp(2.4rem, 5vw, 3.2rem);
     font-weight: 700; line-height: 1; letter-spacing: -0.02em;
     color: var(--accent);
@@ -344,7 +335,7 @@ body.hx-home::before {
 }
 .hx-stat { text-align: center; }
 .hx-stat-num {
-    font-family: 'Fraunces', serif;
+    font-family: 'Manrope', system-ui, sans-serif;
     font-size: clamp(1.9rem, 3.5vw, 2.8rem);
     font-weight: 700; letter-spacing: -0.02em; color: var(--text);
     font-variant-numeric: tabular-nums; line-height: 1;
@@ -360,7 +351,7 @@ body.hx-home::before {
     color: var(--accent); margin-bottom: 0.9rem;
 }
 .hx-h2 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Manrope', system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(2rem, 4vw, 3rem);
     line-height: 1.08; letter-spacing: -0.03em; color: var(--text);
@@ -413,7 +404,7 @@ body.hx-home::before {
 .hx-step { position: relative; padding-top: 1.5rem; }
 .hx-step::before {
     counter-increment: step; content: counter(step, decimal-leading-zero);
-    font-family: 'Fraunces', serif; font-size: 2.6rem; font-weight: 700;
+    font-family: 'Manrope', system-ui, sans-serif; font-size: 2.6rem; font-weight: 700;
     color: transparent;
     background: linear-gradient(135deg, var(--accent), var(--lr-accent2));
     -webkit-background-clip: text; background-clip: text;
@@ -444,7 +435,7 @@ body.hx-home::before {
     background: var(--gradient-line); height: 2px; bottom: auto; opacity: 0.7;
 }
 .hx-cta-band h2 {
-    font-family: 'Fraunces', serif; font-weight: 600;
+    font-family: 'Manrope', system-ui, sans-serif; font-weight: 600;
     font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.05; letter-spacing: -0.03em;
     color: var(--text); margin-bottom: 1rem; max-width: 20ch; margin-inline: auto;
 }

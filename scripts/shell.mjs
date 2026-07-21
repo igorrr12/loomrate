@@ -23,7 +23,7 @@ export const HEAD_COMMON = `    <meta charset="UTF-8">
 
 export const FONTS_ICONS = `    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="shortcut icon" href="/favicon.ico?v=2" type="image/x-icon">
     <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" sizes="any">
@@ -122,7 +122,7 @@ export const STYLE = `    <style>
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; padding: 3.5rem 1.5rem; min-height: 100vh; position: relative; }
+        body { font-family: 'Manrope', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; padding: 3.5rem 1.5rem; min-height: 100vh; position: relative; }
         body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 55% 45% at 12% 8%, var(--bg-glow1) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 88% 15%, var(--bg-glow2) 0%, transparent 55%); pointer-events: none; z-index: 0; }
 
         .container { max-width: 820px; margin: 0 auto; position: relative; z-index: 1; }
@@ -133,8 +133,8 @@ export const STYLE = `    <style>
         .breadcrumb-nav [aria-current="page"] { color: var(--text-dim); font-weight: 600; }
 
         header { margin-bottom: 2.25rem; padding-top: 3.25rem; text-align: center; position: relative; }
-        header h1 { font-family: 'Fraunces', 'DM Sans', serif; font-weight: 600; font-size: 2.15rem; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.6rem; }
-        header h1 span { background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        header h1 { font-family: 'Manrope', system-ui, sans-serif; font-weight: 600; font-size: 2.15rem; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.6rem; }
+        header h1 span { color: var(--accent); }
         header .standfirst { font-size: 1.02rem; color: var(--text-muted); font-weight: 500; max-width: 620px; margin: 0 auto; }
         .updated { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.85rem; letter-spacing: 0.03em; }
 
@@ -154,7 +154,7 @@ export const STYLE = `    <style>
         .card { background: var(--card); border-radius: 14px; border: 1px solid var(--card-border); padding: 1.9rem 2rem; box-shadow: var(--shadow); margin-bottom: 1.75rem; }
         .card > h2:first-child, .card > h3:first-child { margin-top: 0; }
 
-        h2 { font-family: 'Fraunces', serif; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; margin: 2.75rem 0 0.9rem; line-height: 1.25; }
+        h2 { font-family: 'Manrope', system-ui, sans-serif; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; margin: 2.75rem 0 0.9rem; line-height: 1.25; }
         h3 { font-size: 1.02rem; font-weight: 700; margin: 1.5rem 0 0.4rem; }
         p { margin-bottom: 0.95rem; color: var(--text-dim); font-size: 0.97rem; }
         a { color: var(--accent); font-weight: 600; text-decoration: none; }
@@ -162,7 +162,7 @@ export const STYLE = `    <style>
         ul, ol { margin: 0 0 1rem 1.15rem; color: var(--text-dim); font-size: 0.97rem; }
         li { margin-bottom: 0.5rem; }
         code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 5px; padding: 0.1em 0.4em; color: var(--text); }
-        .formula { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; line-height: 1.9; background: var(--input-bg); border: 1px solid var(--input-border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; }
+        .formula { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86rem; line-height: 1.9; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; }
 
         .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 0.5rem; }
         table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 460px; }
@@ -179,7 +179,7 @@ export const STYLE = `    <style>
         .input-control { width: 100%; padding: 0.7rem 0.9rem; font-size: 0.95rem; font-family: inherit; font-weight: 600; color: var(--text); background: var(--input-bg); border: 1px solid var(--input-border); border-bottom: 2px solid var(--input-border); border-radius: 8px; }
         .input-control:focus { outline: none; border-color: var(--accent); }
 
-        .result { margin-top: 1.6rem; padding: 1.4rem 1.5rem; border-radius: 12px; border: 1px solid var(--border); border-left: 3px solid var(--gold); background: linear-gradient(to right, var(--gold-dim), transparent); }
+        .result { margin-top: 1.6rem; padding: 1.4rem 1.5rem; border-radius: 12px; border: 1px solid var(--border); background: linear-gradient(to right, var(--gold-dim), transparent); }
         .result-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin-bottom: 0.3rem; }
         .result-value { font-size: 2.3rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1.1; }
         .result-sub { font-size: 0.86rem; color: var(--text-muted); margin-top: 0.45rem; }
@@ -191,7 +191,7 @@ export const STYLE = `    <style>
         .gauge-scale { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.5rem; font-weight: 600; }
         .gauge-verdict { margin-top: 0.9rem; font-size: 0.9rem; color: var(--text-dim); font-weight: 500; }
 
-        .driver { border-left: 2px solid var(--border); padding-left: 1.1rem; margin-bottom: 1.35rem; }
+        .driver { padding-left: 1.1rem; margin-bottom: 1.35rem; }
         .driver h3 { margin-top: 0; color: var(--text); }
         .driver p { margin-bottom: 0; font-size: 0.94rem; }
 

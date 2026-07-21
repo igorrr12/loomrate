@@ -28,7 +28,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="shortcut icon" href="/favicon.ico?v=2" type="image/x-icon">
     <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" sizes="any">
@@ -101,7 +101,7 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; padding: 3.5rem 1.5rem; min-height: 100vh; position: relative; transition: background-color 0.35s ease, color 0.35s ease; }
+        body { font-family: 'Manrope', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; padding: 3.5rem 1.5rem; min-height: 100vh; position: relative; transition: background-color 0.35s ease, color 0.35s ease; }
         body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 55% 45% at 12% 8%, var(--bg-glow1) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 88% 15%, var(--bg-glow2) 0%, transparent 55%), radial-gradient(ellipse 35% 50% at 50% 92%, var(--bg-glow3) 0%, transparent 45%); pointer-events: none; z-index: 0; transition: background 0.35s ease; }
         body::after { content: ''; position: fixed; inset: 0; filter: url(#grain); opacity: var(--grain-opacity); pointer-events: none; z-index: 0; }
 
@@ -113,9 +113,9 @@
         .breadcrumb-nav [aria-current="page"] { color: var(--text-dim); font-weight: 600; }
 
         header { margin-bottom: 2.5rem; padding-top: 3.25rem; text-align: center; position: relative; animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        header h1 { font-family: 'Fraunces', 'DM Sans', serif; font-weight: 600; font-size: 2.1rem; color: var(--text); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.5rem; }
+        header h1 { font-family: 'Manrope', system-ui, sans-serif; font-weight: 600; font-size: 2.1rem; color: var(--text); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.5rem; }
         header h1 a { text-decoration: none; color: inherit; }
-        header h1 span { background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        header h1 span { color: var(--accent); }
         header p { font-size: 1rem; color: var(--text-muted); font-weight: 500; max-width: 560px; margin: 0 auto; }
         header::after { content: ''; display: block; width: 56px; height: 3px; margin: 0.85rem auto 0; background: var(--gradient-line); border-radius: 2px; opacity: 0; transform: scaleX(0); animation: growLine 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards; }
 
@@ -144,7 +144,7 @@
         .outputs-subgrid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
         @media (min-width: 560px) { .outputs-subgrid { grid-template-columns: 1fr 1fr; } }
         .output-card { border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.25rem; background: var(--input-bg); }
-        .output-card.featured { grid-column: 1 / -1; border-left: 3px solid var(--gold); background: linear-gradient(to right, var(--gold-dim), transparent); }
+        .output-card.featured { grid-column: 1 / -1; background: linear-gradient(to right, var(--gold-dim), transparent); }
         .output-card-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.4rem; }
         .output-card-value { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
         .output-card.featured .output-card-value { font-size: 2.1rem; color: var(--accent); }
@@ -158,7 +158,7 @@
 
         .explainer { font-size: 0.92rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 1.25rem; }
         .explainer a { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--accent); }
-        .explainer h2 { font-size: 1.2rem; color: var(--text); margin: 1.75rem 0 0.75rem; font-family: 'Fraunces', serif; }
+        .explainer h2 { font-size: 1.2rem; color: var(--text); margin: 1.75rem 0 0.75rem; font-family: 'Manrope', system-ui, sans-serif; }
         .disclaimer { font-size: 0.78rem; color: var(--text-muted); background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1.1rem; margin-top: 1.25rem; }
 
         .app-footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.8rem; color: var(--text-muted); }
@@ -180,13 +180,13 @@
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
         .lr-deep { margin: 3rem 0 2rem; }
-        .lr-deep h2 { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 600; color: var(--text); margin: 2.25rem 0 0.8rem; line-height: 1.25; }
+        .lr-deep h2 { font-family: 'Manrope', system-ui, sans-serif; font-size: 1.35rem; font-weight: 600; color: var(--text); margin: 2.25rem 0 0.8rem; line-height: 1.25; }
         .lr-deep h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin: 0 0 0.4rem; }
         .lr-deep p { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin-bottom: 0.9rem; }
         .lr-deep ul { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin: 0 0 1rem 1.15rem; }
         .lr-deep li { margin-bottom: 0.5rem; }
         .lr-deep a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--accent); }
-        .lr-formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.85; background: var(--input-bg, rgba(0,0,0,0.04)); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; white-space: pre; }
+        .lr-formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.85; background: var(--input-bg, rgba(0,0,0,0.04)); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; white-space: pre; }
         .lr-faq { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.75rem 1.9rem; box-shadow: var(--shadow); }
         .lr-faq-item { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
         .lr-faq-item:first-child { padding-top: 0; }
@@ -208,8 +208,8 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="/assets/loomrate-enhance.css">
-    <script src="/assets/loomrate-enhance.js" defer></script>
+    <link rel="stylesheet" href="/assets/loomrate-enhance.css?v=7740a52d">
+    <script src="/assets/loomrate-enhance.js?v=6df47d6c" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -221,7 +221,7 @@
           "name": "How much should I set aside for freelance taxes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Many US freelancers reserve 25–30% of net income, covering self-employment tax plus federal and state income tax. The right figure depends on your bracket, state, deductions, and entity structure, so treat any percentage as a starting estimate and confirm it with an accountant."
+            "text": "Many US freelancers reserve 25-30% of net income, covering self-employment tax plus federal and state income tax. The right figure depends on your bracket, state, deductions, and entity structure, so treat any percentage as a starting estimate and confirm it with an accountant."
           }
         },
         {
@@ -237,7 +237,7 @@
           "name": "What is the self-employment tax rate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "15.3% — 12.4% for Social Security and 2.9% for Medicare — applied to 92.35% of net self-employment earnings. The Social Security portion stops at an annual wage base that changes yearly; Medicare has no cap. Half of the self-employment tax is deductible against income tax."
+            "text": "15.3% - 12.4% for Social Security and 2.9% for Medicare - applied to 92.35% of net self-employment earnings. The Social Security portion stops at an annual wage base that changes yearly; Medicare has no cap. Half of the self-employment tax is deductible against income tax."
           }
         },
         {
@@ -318,7 +318,7 @@
 
         <div class="explainer">
             <h2>Why freelancers set aside tax quarterly</h2>
-            <p>No employer withholds tax from a freelancer's income, so the responsibility — and the cash-flow risk — falls on you. Splitting your estimated annual tax burden into four installments and setting that amount aside from every payment (rather than scrambling at filing time) is the single most reliable way to avoid an unpleasant surprise. Pair this with the <a href="/calculator">main rate calculator</a>'s tax reserve field to bake this directly into every quote you send.</p>
+            <p>No employer withholds tax from a freelancer's income, so the responsibility - and the cash-flow risk - falls on you. Splitting your estimated annual tax burden into four installments and setting that amount aside from every payment (rather than scrambling at filing time) is the single most reliable way to avoid an unpleasant surprise. Pair this with the <a href="/calculator">main rate calculator</a>'s tax reserve field to bake this directly into every quote you send.</p>
         </div>
 
 
@@ -328,25 +328,25 @@
             <p>Generally you are expected to make estimated payments if you expect to owe $1,000 or more for the year after any withholding and credits.</p>
 
             <h2>Self-employment tax, specifically</h2>
-            <p>This is the part that surprises people leaving employment. Self-employment tax is 15.3% — 12.4% for Social Security plus 2.9% for Medicare — and it is separate from income tax. As an employee you only ever saw half of it; your employer paid the rest. Now you pay both halves.</p>
+            <p>This is the part that surprises people leaving employment. Self-employment tax is 15.3% - 12.4% for Social Security plus 2.9% for Medicare - and it is separate from income tax. As an employee you only ever saw half of it; your employer paid the rest. Now you pay both halves.</p>
             <ul>
                 <li>It applies to <strong>92.35% of your net self-employment earnings</strong>, not your gross revenue.</li>
-                <li>The Social Security portion applies only up to an annual wage base that changes each year — check the current IRS figure.</li>
+                <li>The Social Security portion applies only up to an annual wage base that changes each year - check the current IRS figure.</li>
                 <li>The Medicare portion has no cap, and an additional Medicare tax applies above certain income thresholds.</li>
                 <li>You can <strong>deduct half of your self-employment tax</strong> when calculating income tax, which softens the effective rate.</li>
             </ul>
-            <p>Between self-employment tax and federal and state income tax, many US freelancers land somewhere around 25–30% effective — but the spread is wide, and your situation may sit well outside it.</p>
+            <p>Between self-employment tax and federal and state income tax, many US freelancers land somewhere around 25-30% effective - but the spread is wide, and your situation may sit well outside it.</p>
 
             <h2>Safe harbour: how to avoid a penalty</h2>
             <p>You do not have to predict your income perfectly. The safe harbour rules mean you avoid an underpayment penalty if you pay at least one of the following across your four instalments:</p>
             <ul>
                 <li><strong>90% of the tax you owe for the current year</strong>, or</li>
-                <li><strong>100% of the total tax shown on your prior year return</strong> — rising to <strong>110%</strong> if your prior-year adjusted gross income was above $150,000.</li>
+                <li><strong>100% of the total tax shown on your prior year return</strong> - rising to <strong>110%</strong> if your prior-year adjusted gross income was above $150,000.</li>
             </ul>
-            <p>The prior-year figure is the easier target because it is a known number. In a year when income is climbing sharply, paying to the prior-year safe harbour and reserving the difference is a common approach — you stay penalty-free and settle the balance at filing.</p>
+            <p>The prior-year figure is the easier target because it is a known number. In a year when income is climbing sharply, paying to the prior-year safe harbour and reserving the difference is a common approach - you stay penalty-free and settle the balance at filing.</p>
 
             <h2>When payments are due</h2>
-            <p>US estimated payments are due four times a year, in mid-April, mid-June, mid-September, and mid-January of the following year. The exact dates shift when they fall on a weekend or holiday, and the quarters are not equal lengths — the second "quarter" covers only two months.</p>
+            <p>US estimated payments are due four times a year, in mid-April, mid-June, mid-September, and mid-January of the following year. The exact dates shift when they fall on a weekend or holiday, and the quarters are not equal lengths - the second "quarter" covers only two months.</p>
             <p>Set the money aside as it arrives rather than at the deadline. A separate account that receives your reserve percentage from every client payment is the single most effective habit here, because the money is never available to spend in the first place.</p>
 
             <h2>Reserving from every payment</h2>
@@ -364,7 +364,7 @@ reserve % ≈ self-employment tax
             <div class="lr-faq">
                 <div class="lr-faq-item">
                     <h3>How much should I set aside for freelance taxes?</h3>
-                    <p>Many US freelancers reserve 25–30% of net income, covering self-employment tax plus federal and state income tax. The right figure depends on your bracket, state, deductions, and entity structure, so treat any percentage as a starting estimate and confirm it with an accountant.</p>
+                    <p>Many US freelancers reserve 25-30% of net income, covering self-employment tax plus federal and state income tax. The right figure depends on your bracket, state, deductions, and entity structure, so treat any percentage as a starting estimate and confirm it with an accountant.</p>
                 </div>
                 <div class="lr-faq-item">
                     <h3>What happens if I miss a quarterly payment?</h3>
@@ -372,7 +372,7 @@ reserve % ≈ self-employment tax
                 </div>
                 <div class="lr-faq-item">
                     <h3>What is the self-employment tax rate?</h3>
-                    <p>15.3% — 12.4% for Social Security and 2.9% for Medicare — applied to 92.35% of net self-employment earnings. The Social Security portion stops at an annual wage base that changes yearly; Medicare has no cap. Half of the self-employment tax is deductible against income tax.</p>
+                    <p>15.3% - 12.4% for Social Security and 2.9% for Medicare - applied to 92.35% of net self-employment earnings. The Social Security portion stops at an annual wage base that changes yearly; Medicare has no cap. Half of the self-employment tax is deductible against income tax.</p>
                 </div>
                 <div class="lr-faq-item">
                     <h3>Do I have to pay estimated taxes in my first year freelancing?</h3>
@@ -436,7 +436,7 @@ reserve % ≈ self-employment tax
                 <div class="quarter-row">
                     <div>
                         <div class="q-name">${q.name} Payment</div>
-                        <div class="q-date">Typically due ${q.due} (US — verify with IRS)</div>
+                        <div class="q-date">Typically due ${q.due} (US - verify with IRS)</div>
                     </div>
                     <div class="q-amount">${fmt(quarterly)}</div>
                 </div>

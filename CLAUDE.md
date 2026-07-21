@@ -40,6 +40,9 @@ The deployed site is still plain static HTML with no build step — but some pag
 | `shell.mjs` | Shared `<head>`, design tokens, header/footer, theme JS for all generated pages. Not run directly. |
 | `rates-data.mjs` | The rate bands and per-profession copy. **Edit this, not the HTML.** |
 | `audit.mjs` | Site-wide SEO/integrity check. Exits non-zero on errors. |
+| `audit-design.mjs` | Design-tell check: em/en dashes, banned display serifs, gradient text, scroll cues, 3-equal-column grids. |
+| `deslop.mjs` | Mechanical de-slop over HTML **and** the generator sources: dashes, font stack, gradient headings, side-stripe borders. Idempotent. |
+| `version-assets.mjs` | Stamps `?v=<content-hash>` on the shared `/assets/*` links. **Run last.** |
 | `patch-footers.mjs`, `patch-blog-related.mjs`, `patch-tool-content.mjs` | One-shot, **idempotent** patchers that inject shared blocks into the hand-written pages (footer link set, blog related-links, tool-page explainer + FAQ). Safe to re-run; they no-op when the block is already present. |
 
 **Editing rules:** never hand-edit anything under `rates/`, or `about.html` / `methodology.html` / `sitemap.xml` — regenerate instead. To change site-wide styling of generated pages, edit `shell.mjs` then re-run both builders.
@@ -49,8 +52,23 @@ After any content change, run:
 ```bash
 node scripts/build-rate-pages.mjs && node scripts/build-content-pages.mjs
 node scripts/build-sitemap.mjs
-node scripts/audit.mjs        # must print "No errors."
+node scripts/version-assets.mjs   # must run after the generators
+node scripts/audit.mjs            # must print "No errors."
+node scripts/audit-design.mjs
 ```
+
+Order matters: the generators rewrite HTML, so `version-assets.mjs` has to re-stamp afterwards or the pages ship pointing at unversioned asset URLs.
+
+## Design conventions
+
+The visual language is deliberately constrained; these are the rules the audits enforce.
+
+- **One typeface.** Manrope, weights 400-800, for both display and body. Two geometric sans-serifs side by side give no contrast axis, so hierarchy comes from weight and size instead. A single family is also one font request rather than two.
+- **No em or en dashes** anywhere in visible copy. Use a spaced hyphen. This is the most recognisable machine-writing signature and `audit-design.mjs` counts them.
+- **No gradient-filled text.** Accent spans use solid `var(--accent)`.
+- **No side-stripe borders.** A thick coloured `border-left` as an accent is banned; use a full hairline border plus a background tint.
+- `--text-muted` is pinned to a value that clears WCAG AA (4.5:1) against `--bg`, `--card` **and** `--card-raised`. Re-check the contrast maths before darkening it.
+- Assets under `/assets/` are served `immutable` for a year, which is only safe because `version-assets.mjs` content-hashes the URLs.
 
 `audit.mjs` is the guardrail worth keeping green — it catches broken internal links, canonical/`<title>` mismatches, duplicate titles or descriptions, invalid JSON-LD, missing pre-paint theme scripts, `data-theme` wrongly placed on `<body>`, brand suffix leaking into an `<h1>`, and any page missing from (or stale in) `sitemap.xml`.
 

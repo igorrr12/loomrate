@@ -56,7 +56,7 @@ for (const file of htmlFiles()) {
   const [full, open, inner, close] = m;
 
   // Keep any modal-driven links (Terms / Privacy) exactly as they are, but
-  // drop the old About modal — there is a real /about page now.
+  // drop the old About modal - there is a real /about page now.
   const modalLinks = [...inner.matchAll(/<a href="#[^"]*"[^>]*onclick="showModal\([^)]*\)"[^>]*>([\s\S]*?)<\/a>/g)]
     .filter(([, label]) => !/about/i.test(label.trim()))
     .map(([tag]) => tag);

@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#07080B">
     <title>Day Rate to Hourly Rate Calculator (Free) | Loomrate</title>
     <meta name="description"
-        content="Convert an hourly rate to a day rate, or a day rate to an hourly rate, with weekly and monthly projections. Free, no signup — built for consultants.">
+        content="Convert an hourly rate to a day rate, or a day rate to an hourly rate, with weekly and monthly projections. Free, no signup - built for consultants.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.loomrate.com/day-rate-calculator">
 
@@ -28,7 +28,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="shortcut icon" href="/favicon.ico?v=2" type="image/x-icon">
     <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" sizes="any">
@@ -101,7 +101,7 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; padding: 3.5rem 1.5rem; min-height: 100vh; position: relative; transition: background-color 0.35s ease, color 0.35s ease; }
+        body { font-family: 'Manrope', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; padding: 3.5rem 1.5rem; min-height: 100vh; position: relative; transition: background-color 0.35s ease, color 0.35s ease; }
         body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 55% 45% at 12% 8%, var(--bg-glow1) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 88% 15%, var(--bg-glow2) 0%, transparent 55%), radial-gradient(ellipse 35% 50% at 50% 92%, var(--bg-glow3) 0%, transparent 45%); pointer-events: none; z-index: 0; transition: background 0.35s ease; }
         body::after { content: ''; position: fixed; inset: 0; filter: url(#grain); opacity: var(--grain-opacity); pointer-events: none; z-index: 0; }
 
@@ -113,9 +113,9 @@
         .breadcrumb-nav [aria-current="page"] { color: var(--text-dim); font-weight: 600; }
 
         header { margin-bottom: 2.5rem; padding-top: 3.25rem; text-align: center; position: relative; animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        header h1 { font-family: 'Fraunces', 'DM Sans', serif; font-weight: 600; font-size: 2.2rem; color: var(--text); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.5rem; }
+        header h1 { font-family: 'Manrope', system-ui, sans-serif; font-weight: 600; font-size: 2.2rem; color: var(--text); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.5rem; }
         header h1 a { text-decoration: none; color: inherit; }
-        header h1 span { background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        header h1 span { color: var(--accent); }
         header p { font-size: 1rem; color: var(--text-muted); font-weight: 500; max-width: 560px; margin: 0 auto; }
         header::after { content: ''; display: block; width: 56px; height: 3px; margin: 0.85rem auto 0; background: var(--gradient-line); border-radius: 2px; opacity: 0; transform: scaleX(0); animation: growLine 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards; }
 
@@ -148,7 +148,7 @@
         .outputs-subgrid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
         @media (min-width: 560px) { .outputs-subgrid { grid-template-columns: 1fr 1fr; } }
         .output-card { border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.25rem; background: var(--input-bg); }
-        .output-card.featured { grid-column: 1 / -1; border-left: 3px solid var(--gold); background: linear-gradient(to right, var(--gold-dim), transparent); }
+        .output-card.featured { grid-column: 1 / -1; background: linear-gradient(to right, var(--gold-dim), transparent); }
         .output-card-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.4rem; }
         .output-card-value { font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
         .output-card.featured .output-card-value { font-size: 2.1rem; color: var(--accent); }
@@ -156,7 +156,7 @@
 
         .explainer { font-size: 0.92rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 1.25rem; }
         .explainer a { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--accent); }
-        .explainer h2 { font-size: 1.2rem; color: var(--text); margin: 1.75rem 0 0.75rem; font-family: 'Fraunces', serif; }
+        .explainer h2 { font-size: 1.2rem; color: var(--text); margin: 1.75rem 0 0.75rem; font-family: 'Manrope', system-ui, sans-serif; }
 
         .app-footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.8rem; color: var(--text-muted); }
         .footer-content { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
@@ -177,13 +177,13 @@
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
         .lr-deep { margin: 3rem 0 2rem; }
-        .lr-deep h2 { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 600; color: var(--text); margin: 2.25rem 0 0.8rem; line-height: 1.25; }
+        .lr-deep h2 { font-family: 'Manrope', system-ui, sans-serif; font-size: 1.35rem; font-weight: 600; color: var(--text); margin: 2.25rem 0 0.8rem; line-height: 1.25; }
         .lr-deep h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin: 0 0 0.4rem; }
         .lr-deep p { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin-bottom: 0.9rem; }
         .lr-deep ul { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin: 0 0 1rem 1.15rem; }
         .lr-deep li { margin-bottom: 0.5rem; }
         .lr-deep a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--accent); }
-        .lr-formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.85; background: var(--input-bg, rgba(0,0,0,0.04)); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; white-space: pre; }
+        .lr-formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.85; background: var(--input-bg, rgba(0,0,0,0.04)); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; white-space: pre; }
         .lr-faq { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.75rem 1.9rem; box-shadow: var(--shadow); }
         .lr-faq-item { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
         .lr-faq-item:first-child { padding-top: 0; }
@@ -205,8 +205,8 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="/assets/loomrate-enhance.css">
-    <script src="/assets/loomrate-enhance.js" defer></script>
+    <link rel="stylesheet" href="/assets/loomrate-enhance.css?v=7740a52d">
+    <script src="/assets/loomrate-enhance.js?v=6df47d6c" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -218,7 +218,7 @@
           "name": "How do I calculate my day rate from my hourly rate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Multiply your hourly rate by the number of billable hours in a day — commonly 7 or 8 — then add a premium of 10–25% where the booking is on a fixed date, on-site, or involves travel, because you have blocked the whole day and turned down alternatives for it."
+            "text": "Multiply your hourly rate by the number of billable hours in a day - commonly 7 or 8 - then add a premium of 10-25% where the booking is on a fixed date, on-site, or involves travel, because you have blocked the whole day and turned down alternatives for it."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "Should I charge half days?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only with a defined rate, typically 60–70% of a full day rather than 50%. A half day still consumes preparation, travel, and context-switching, and it often blocks the rest of the day from being sold to anyone else."
+            "text": "Only with a defined rate, typically 60-70% of a full day rather than 50%. A half day still consumes preparation, travel, and context-switching, and it often blocks the rest of the day from being sold to anyone else."
           }
         },
         {
@@ -242,7 +242,7 @@
           "name": "How many billable days can a freelancer expect per year?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most independent consultants bill 120–180 days a year out of roughly 250 working days. The gap goes to holiday, sick days, business development, admin, and gaps between contracts. Modelling a day rate against 250 days is the most common way consultants overestimate their annual income."
+            "text": "Most independent consultants bill 120-180 days a year out of roughly 250 working days. The gap goes to holiday, sick days, business development, admin, and gaps between contracts. Modelling a day rate against 250 days is the most common way consultants overestimate their annual income."
           }
         }
       ]
@@ -323,29 +323,29 @@
         </div>
 
         <div class="explainer">
-            <h2>Hourly vs. day rate — which should you quote?</h2>
-            <p>Day rates are common for consulting and on-site work where a client books your full focus for the day, regardless of exact hours logged. They simplify invoicing but carry the same scope-creep risk as any fixed structure if "a day" quietly stretches longer. This converter assumes a constant hours-per-day input — for a full risk-adjusted profitability view of a real project, run it through the <a href="/calculator">main rate calculator</a>.</p>
+            <h2>Hourly vs. day rate - which should you quote?</h2>
+            <p>Day rates are common for consulting and on-site work where a client books your full focus for the day, regardless of exact hours logged. They simplify invoicing but carry the same scope-creep risk as any fixed structure if "a day" quietly stretches longer. This converter assumes a constant hours-per-day input - for a full risk-adjusted profitability view of a real project, run it through the <a href="/calculator">main rate calculator</a>.</p>
         </div>
 
 
         <section class="lr-deep" data-deep-content>
             <h2>When a day rate beats an hourly rate</h2>
-            <p>Day rates suit work where a client books your attention rather than your output: on-site consulting, workshops, production days, embedded contract work. They simplify invoicing, they stop clients auditing individual hours, and they signal a different kind of engagement — you are not staffing, you are showing up to solve something.</p>
+            <p>Day rates suit work where a client books your attention rather than your output: on-site consulting, workshops, production days, embedded contract work. They simplify invoicing, they stop clients auditing individual hours, and they signal a different kind of engagement - you are not staffing, you are showing up to solve something.</p>
             <p>They are a poor fit for open-ended work delivered asynchronously, and a bad fit for anything where "a day" is likely to be interpreted generously by the person paying for it.</p>
 
             <h2>Define what a day actually means</h2>
             <p>This is where day-rate pricing goes wrong. Without a written definition, "a day" expands. The version that holds up in practice specifies:</p>
             <ul>
-                <li><strong>How many hours a day is</strong> — commonly 7 or 8, stated explicitly.</li>
-                <li><strong>What happens past that</strong> — overtime billed pro-rata, or the day ends.</li>
-                <li><strong>Whether travel counts</strong> — travel days are commonly billed at 50%, and travel time within a working day counts as working time.</li>
-                <li><strong>Half-day policy</strong> — a half day is usually 60–70% of a full day, not 50%, because a half day still consumes the surrounding logistics.</li>
-                <li><strong>Minimum booking</strong> — a one-day minimum prevents a full day being fragmented into unbillable pieces.</li>
-                <li><strong>Cancellation terms</strong> — a booked day that is cancelled at short notice cannot be resold, and should be charged.</li>
+                <li><strong>How many hours a day is</strong> - commonly 7 or 8, stated explicitly.</li>
+                <li><strong>What happens past that</strong> - overtime billed pro-rata, or the day ends.</li>
+                <li><strong>Whether travel counts</strong> - travel days are commonly billed at 50%, and travel time within a working day counts as working time.</li>
+                <li><strong>Half-day policy</strong> - a half day is usually 60-70% of a full day, not 50%, because a half day still consumes the surrounding logistics.</li>
+                <li><strong>Minimum booking</strong> - a one-day minimum prevents a full day being fragmented into unbillable pieces.</li>
+                <li><strong>Cancellation terms</strong> - a booked day that is cancelled at short notice cannot be resold, and should be charged.</li>
             </ul>
 
             <h2>Converting properly between hourly and daily</h2>
-            <p>Multiplying your hourly rate by eight is the obvious conversion and usually the wrong one. A day rate carries commitments an hourly arrangement does not — you have blocked a whole day, turned down other work for it, and cannot easily backfill if the client's plans move.</p>
+            <p>Multiplying your hourly rate by eight is the obvious conversion and usually the wrong one. A day rate carries commitments an hourly arrangement does not - you have blocked a whole day, turned down other work for it, and cannot easily backfill if the client's plans move.</p>
             <pre class="lr-formula">naive:       day rate = hourly × hours per day
 
 better:      day rate = hourly × hours per day × commitment factor
@@ -353,7 +353,7 @@ better:      day rate = hourly × hours per day × commitment factor
              commitment factor ≈ 1.0   flexible, remote, easily rescheduled
                                  1.1   fixed date, remote
                                  1.25  on-site, fixed date, travel involved</pre>
-            <p>Working the other way — a client offers a day rate and you want to know what it is worth — divide by the hours you realistically expect to spend, not the hours in the contract. A $700 day that runs to ten hours is $70/hour, not $87.50.</p>
+            <p>Working the other way - a client offers a day rate and you want to know what it is worth - divide by the hours you realistically expect to spend, not the hours in the contract. A $700 day that runs to ten hours is $70/hour, not $87.50.</p>
 
             <h2>Sanity-check the annual picture</h2>
             <p>Day rates look generous in isolation and depend entirely on how many days you actually sell. A $900 day rate sounds excellent until it turns out to be 90 billable days a year.</p>
@@ -370,7 +370,7 @@ better:      day rate = hourly × hours per day × commitment factor
             <div class="lr-faq">
                 <div class="lr-faq-item">
                     <h3>How do I calculate my day rate from my hourly rate?</h3>
-                    <p>Multiply your hourly rate by the number of billable hours in a day — commonly 7 or 8 — then add a premium of 10–25% where the booking is on a fixed date, on-site, or involves travel, because you have blocked the whole day and turned down alternatives for it.</p>
+                    <p>Multiply your hourly rate by the number of billable hours in a day - commonly 7 or 8 - then add a premium of 10-25% where the booking is on a fixed date, on-site, or involves travel, because you have blocked the whole day and turned down alternatives for it.</p>
                 </div>
                 <div class="lr-faq-item">
                     <h3>How many hours is a freelance day rate?</h3>
@@ -378,11 +378,11 @@ better:      day rate = hourly × hours per day × commitment factor
                 </div>
                 <div class="lr-faq-item">
                     <h3>Should I charge half days?</h3>
-                    <p>Only with a defined rate, typically 60–70% of a full day rather than 50%. A half day still consumes preparation, travel, and context-switching, and it often blocks the rest of the day from being sold to anyone else.</p>
+                    <p>Only with a defined rate, typically 60-70% of a full day rather than 50%. A half day still consumes preparation, travel, and context-switching, and it often blocks the rest of the day from being sold to anyone else.</p>
                 </div>
                 <div class="lr-faq-item">
                     <h3>How many billable days can a freelancer expect per year?</h3>
-                    <p>Most independent consultants bill 120–180 days a year out of roughly 250 working days. The gap goes to holiday, sick days, business development, admin, and gaps between contracts. Modelling a day rate against 250 days is the most common way consultants overestimate their annual income.</p>
+                    <p>Most independent consultants bill 120-180 days a year out of roughly 250 working days. The gap goes to holiday, sick days, business development, admin, and gaps between contracts. Modelling a day rate against 250 days is the most common way consultants overestimate their annual income.</p>
                 </div>
             </div>
         </section>

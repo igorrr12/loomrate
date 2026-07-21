@@ -28,7 +28,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="shortcut icon" href="/favicon.ico?v=2" type="image/x-icon">
     <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon" sizes="any">
@@ -101,7 +101,7 @@
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; padding: 3.5rem 1.5rem; min-height: 100vh; position: relative; transition: background-color 0.35s ease, color 0.35s ease; }
+        body { font-family: 'Manrope', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; padding: 3.5rem 1.5rem; min-height: 100vh; position: relative; transition: background-color 0.35s ease, color 0.35s ease; }
         body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 55% 45% at 12% 8%, var(--bg-glow1) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 88% 15%, var(--bg-glow2) 0%, transparent 55%), radial-gradient(ellipse 35% 50% at 50% 92%, var(--bg-glow3) 0%, transparent 45%); pointer-events: none; z-index: 0; transition: background 0.35s ease; }
         body::after { content: ''; position: fixed; inset: 0; filter: url(#grain); opacity: var(--grain-opacity); pointer-events: none; z-index: 0; }
 
@@ -113,9 +113,9 @@
         .breadcrumb-nav [aria-current="page"] { color: var(--text-dim); font-weight: 600; }
 
         header { margin-bottom: 2.5rem; padding-top: 3.25rem; text-align: center; position: relative; animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        header h1 { font-family: 'Fraunces', 'DM Sans', serif; font-weight: 600; font-size: 2.1rem; color: var(--text); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.5rem; }
+        header h1 { font-family: 'Manrope', system-ui, sans-serif; font-weight: 600; font-size: 2.1rem; color: var(--text); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.5rem; }
         header h1 a { text-decoration: none; color: inherit; }
-        header h1 span { background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        header h1 span { color: var(--accent); }
         header p { font-size: 1rem; color: var(--text-muted); font-weight: 500; max-width: 600px; margin: 0 auto; }
         header::after { content: ''; display: block; width: 56px; height: 3px; margin: 0.85rem auto 0; background: var(--gradient-line); border-radius: 2px; opacity: 0; transform: scaleX(0); animation: growLine 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards; }
 
@@ -148,7 +148,7 @@
         .outputs-subgrid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 0.5rem; margin-bottom: 1.5rem; }
         @media (min-width: 680px) { .outputs-subgrid { grid-template-columns: 1fr 1fr; } }
         .output-card { border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.25rem; background: var(--input-bg); }
-        .output-card.featured { grid-column: 1 / -1; border-left: 3px solid var(--gold); background: linear-gradient(to right, var(--gold-dim), transparent); }
+        .output-card.featured { grid-column: 1 / -1; background: linear-gradient(to right, var(--gold-dim), transparent); }
         .output-card-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 0.4rem; }
         .output-card-value { font-size: 1.4rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
         .output-card.featured .output-card-value { font-size: 1.7rem; color: var(--accent); }
@@ -156,7 +156,7 @@
 
         .explainer { font-size: 0.92rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 1.25rem; }
         .explainer a { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--accent); }
-        .explainer h2 { font-size: 1.2rem; color: var(--text); margin: 1.75rem 0 0.75rem; font-family: 'Fraunces', serif; }
+        .explainer h2 { font-size: 1.2rem; color: var(--text); margin: 1.75rem 0 0.75rem; font-family: 'Manrope', system-ui, sans-serif; }
 
         .app-footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.8rem; color: var(--text-muted); }
         .footer-content { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
@@ -177,13 +177,13 @@
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
         .lr-deep { margin: 3rem 0 2rem; }
-        .lr-deep h2 { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 600; color: var(--text); margin: 2.25rem 0 0.8rem; line-height: 1.25; }
+        .lr-deep h2 { font-family: 'Manrope', system-ui, sans-serif; font-size: 1.35rem; font-weight: 600; color: var(--text); margin: 2.25rem 0 0.8rem; line-height: 1.25; }
         .lr-deep h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin: 0 0 0.4rem; }
         .lr-deep p { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin-bottom: 0.9rem; }
         .lr-deep ul { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin: 0 0 1rem 1.15rem; }
         .lr-deep li { margin-bottom: 0.5rem; }
         .lr-deep a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--accent); }
-        .lr-formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.85; background: var(--input-bg, rgba(0,0,0,0.04)); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; white-space: pre; }
+        .lr-formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.85; background: var(--input-bg, rgba(0,0,0,0.04)); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; white-space: pre; }
         .lr-faq { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.75rem 1.9rem; box-shadow: var(--shadow); }
         .lr-faq-item { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
         .lr-faq-item:first-child { padding-top: 0; }
@@ -205,8 +205,8 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="/assets/loomrate-enhance.css">
-    <script src="/assets/loomrate-enhance.js" defer></script>
+    <link rel="stylesheet" href="/assets/loomrate-enhance.css?v=7740a52d">
+    <script src="/assets/loomrate-enhance.js?v=6df47d6c" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -226,7 +226,7 @@
           "name": "Is freelancing worth it financially?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends almost entirely on your billable ratio and your rate. Freelancers who bill 70%+ of their hours at a genuine market rate generally come out ahead, because deductions and rate control compound. Those billing 40–50% at salary-equivalent rates usually do not."
+            "text": "It depends almost entirely on your billable ratio and your rate. Freelancers who bill 70%+ of their hours at a genuine market rate generally come out ahead, because deductions and rate control compound. Those billing 40-50% at salary-equivalent rates usually do not."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "What benefits do freelancers lose?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Employer-subsidised health insurance, retirement matching, paid holiday and sick leave, the employer half of payroll taxes, unemployment insurance, and income stability. Some can be replaced — a solo 401(k) allows larger contributions than most employee plans — but they must be priced into your rate."
+            "text": "Employer-subsidised health insurance, retirement matching, paid holiday and sick leave, the employer half of payroll taxes, unemployment insurance, and income stability. Some can be replaced - a solo 401(k) allows larger contributions than most employee plans - but they must be priced into your rate."
           }
         },
         {
@@ -242,7 +242,7 @@
           "name": "Do freelancers pay more tax than employees?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On the payroll side, yes: self-employment tax covers both the employee and employer halves, currently 15.3% on net earnings, though half of it is deductible against income tax. Against that, freelancers deduct legitimate business expenses that employees cannot. Net outcomes vary — this is a question for an accountant, not a calculator."
+            "text": "On the payroll side, yes: self-employment tax covers both the employee and employer halves, currently 15.3% on net earnings, though half of it is deductible against income tax. Against that, freelancers deduct legitimate business expenses that employees cannot. Net outcomes vary - this is a question for an accountant, not a calculator."
           }
         }
       ]
@@ -344,7 +344,7 @@
 
         <div class="explainer">
             <h2>What this comparison includes (and doesn't)</h2>
-            <p>Employee total compensation = salary + the dollar value of benefits (health insurance, 401(k) match, paid time off) as a percentage of salary. Freelance net income = (billable rate × hours × 50 weeks) − annual business expenses − self-employment tax. This is a simplified model for quick comparison — it doesn't include income tax brackets, state-specific rules, or healthcare premium specifics. For a full breakdown of your freelance project profitability including platform fees and scope creep, use the <a href="/calculator">main calculator</a>.</p>
+            <p>Employee total compensation = salary + the dollar value of benefits (health insurance, 401(k) match, paid time off) as a percentage of salary. Freelance net income = (billable rate × hours × 50 weeks) − annual business expenses − self-employment tax. This is a simplified model for quick comparison - it doesn't include income tax brackets, state-specific rules, or healthcare premium specifics. For a full breakdown of your freelance project profitability including platform fees and scope creep, use the <a href="/calculator">main calculator</a>.</p>
         </div>
 
 
@@ -355,22 +355,22 @@
             <h2>What employment quietly includes</h2>
             <p>A salary is the visible part of a package. The rest of it only becomes obvious when you no longer have it:</p>
             <ul>
-                <li><strong>Half your payroll tax</strong> — employers pay roughly 7.65% on top of wages. Self-employment tax makes you responsible for both halves, currently 15.3% on net earnings.</li>
-                <li><strong>Health coverage</strong> — group-rate premiums subsidised by an employer, replaced by individual-market pricing.</li>
-                <li><strong>Retirement matching</strong> — free money that stops when you leave.</li>
-                <li><strong>Paid leave</strong> — holiday, sick days, and public holidays are salary for hours not worked.</li>
-                <li><strong>Income stability</strong> — a bad month is still a paid month. Freelance income is not smoothed.</li>
-                <li><strong>Unemployment and disability protection</strong> — largely unavailable to the self-employed.</li>
+                <li><strong>Half your payroll tax</strong> - employers pay roughly 7.65% on top of wages. Self-employment tax makes you responsible for both halves, currently 15.3% on net earnings.</li>
+                <li><strong>Health coverage</strong> - group-rate premiums subsidised by an employer, replaced by individual-market pricing.</li>
+                <li><strong>Retirement matching</strong> - free money that stops when you leave.</li>
+                <li><strong>Paid leave</strong> - holiday, sick days, and public holidays are salary for hours not worked.</li>
+                <li><strong>Income stability</strong> - a bad month is still a paid month. Freelance income is not smoothed.</li>
+                <li><strong>Unemployment and disability protection</strong> - largely unavailable to the self-employed.</li>
             </ul>
 
             <h2>What freelancing gives back</h2>
             <p>The trade is real in both directions, and the advantages are not only lifestyle:</p>
             <ul>
-                <li><strong>Deductible business expenses</strong> — equipment, software, home office, and professional development come out before tax rather than after.</li>
-                <li><strong>Rate control</strong> — you can raise your price. An employee negotiates once a year at best.</li>
-                <li><strong>Client diversification</strong> — five clients is a more robust income base than one employer, once you have five.</li>
-                <li><strong>Upside</strong> — productivity gains accrue to you rather than to a salary band.</li>
-                <li><strong>Retirement vehicles</strong> — a solo 401(k) or SEP-IRA allows substantially higher contributions than a typical employee plan.</li>
+                <li><strong>Deductible business expenses</strong> - equipment, software, home office, and professional development come out before tax rather than after.</li>
+                <li><strong>Rate control</strong> - you can raise your price. An employee negotiates once a year at best.</li>
+                <li><strong>Client diversification</strong> - five clients is a more robust income base than one employer, once you have five.</li>
+                <li><strong>Upside</strong> - productivity gains accrue to you rather than to a salary band.</li>
+                <li><strong>Retirement vehicles</strong> - a solo 401(k) or SEP-IRA allows substantially higher contributions than a typical employee plan.</li>
             </ul>
 
             <h2>The break-even multiplier</h2>
@@ -391,15 +391,15 @@
                 </div>
                 <div class="lr-faq-item">
                     <h3>Is freelancing worth it financially?</h3>
-                    <p>It depends almost entirely on your billable ratio and your rate. Freelancers who bill 70%+ of their hours at a genuine market rate generally come out ahead, because deductions and rate control compound. Those billing 40–50% at salary-equivalent rates usually do not.</p>
+                    <p>It depends almost entirely on your billable ratio and your rate. Freelancers who bill 70%+ of their hours at a genuine market rate generally come out ahead, because deductions and rate control compound. Those billing 40-50% at salary-equivalent rates usually do not.</p>
                 </div>
                 <div class="lr-faq-item">
                     <h3>What benefits do freelancers lose?</h3>
-                    <p>Employer-subsidised health insurance, retirement matching, paid holiday and sick leave, the employer half of payroll taxes, unemployment insurance, and income stability. Some can be replaced — a solo 401(k) allows larger contributions than most employee plans — but they must be priced into your rate.</p>
+                    <p>Employer-subsidised health insurance, retirement matching, paid holiday and sick leave, the employer half of payroll taxes, unemployment insurance, and income stability. Some can be replaced - a solo 401(k) allows larger contributions than most employee plans - but they must be priced into your rate.</p>
                 </div>
                 <div class="lr-faq-item">
                     <h3>Do freelancers pay more tax than employees?</h3>
-                    <p>On the payroll side, yes: self-employment tax covers both the employee and employer halves, currently 15.3% on net earnings, though half of it is deductible against income tax. Against that, freelancers deduct legitimate business expenses that employees cannot. Net outcomes vary — this is a question for an accountant, not a calculator.</p>
+                    <p>On the payroll side, yes: self-employment tax covers both the employee and employer halves, currently 15.3% on net earnings, though half of it is deductible against income tax. Against that, freelancers deduct legitimate business expenses that employees cannot. Net outcomes vary - this is a question for an accountant, not a calculator.</p>
                 </div>
             </div>
         </section>

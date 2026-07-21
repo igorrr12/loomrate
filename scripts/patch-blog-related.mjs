@@ -5,7 +5,7 @@
  *   node scripts/patch-blog-related.mjs
  *
  * Contextual links from topically-related posts are worth far more than
- * footer links, both for crawl discovery and for readers. Idempotent —
+ * footer links, both for crawl discovery and for readers. Idempotent - 
  * the block is marked and skipped if already present.
  */
 
@@ -49,7 +49,7 @@ const RELATED = {
     lead: 'Price the work scope creep actually costs you',
     links: [
       ['/calculator', 'Measure scope creep on a real project'],
-      ['/rates/video-editor-hourly-rate', 'Video editing — where revision creep bites hardest'],
+      ['/rates/video-editor-hourly-rate', 'Video editing - where revision creep bites hardest'],
       ['/rates/web-designer-hourly-rate', 'Web designer rates'],
       ['/rates', 'All rate benchmarks']
     ]

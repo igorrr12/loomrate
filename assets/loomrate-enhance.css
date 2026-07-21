@@ -1,12 +1,12 @@
 /* ============================================================
-   Loomrate — shared visual enhancement layer
+   Loomrate - shared visual enhancement layer
    Loaded AFTER each page's inline <style>, so it layers polish
    on top of the existing design system using its own tokens.
    Purely additive: no structural/behavioural changes.
    ============================================================ */
 
 /* ============================================================
-   1. NEW PALETTE — "Verdant Capital"
+   1. NEW PALETTE - "Verdant Capital"
    Premium near-black + vivid emerald/lime (money & profit) with
    gold as the luxury secondary. Overrides the original amber/navy
    tokens site-wide. Defined here (loaded after each page's inline
@@ -67,7 +67,9 @@
     --gold-text: #FCD34D;
     --text: #E9F3EC;
     --text-dim: #9DB0A6;
-    --text-muted: #6B7C73;
+    /* Lightened from #6B7C73, which measured 4.20:1 on --card and failed
+       WCAG AA for body text. This clears 4.5:1 on bg, card and card-raised. */
+    --text-muted: #778A80;
     --border: rgba(255, 255, 255, 0.07);
     --input-bg: rgba(255, 255, 255, 0.035);
     --input-border: rgba(255, 255, 255, 0.10);
@@ -176,7 +178,7 @@ textarea:focus-visible,
 .btn-secondary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); }
 
 /* ---------- 4. Cards: layered elevation ---------- */
-/* Generic panels — richer resting shadow, smoother transitions.
+/* Generic panels - richer resting shadow, smoother transitions.
    No transform, so large form panels (calculator) stay put. */
 .card {
     transition: box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
@@ -184,7 +186,7 @@ textarea:focus-visible,
 }
 .card:hover { box-shadow: var(--shadow-md); }
 
-/* Clickable / marketing content cards — lift + accent crown */
+/* Clickable / marketing content cards - lift + accent crown */
 .tool-card,
 .post-card,
 .explainer-card {
@@ -214,7 +216,7 @@ textarea:focus-visible,
 .post-card:hover::before,
 .explainer-card:hover::before { transform: scaleX(1); }
 
-/* Tool-page result tiles & content items — gentle, no jump */
+/* Tool-page result tiles & content items - gentle, no jump */
 .output-card,
 .faq-item,
 .glossary-item {
@@ -251,13 +253,10 @@ textarea:focus {
 /* ---------- 7. Section headings: subtle gradient sheen on display titles ---------- */
 .explainer-title,
 .section-title {
-    background: linear-gradient(120deg, var(--text) 30%, var(--accent) 130%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
 }
 
-/* Page-title accent spans: solid emerald (no gold gradient — the brand
+/* Page-title accent spans: solid emerald (no gold gradient - the brand
    identity now lives in the logo, so headings stay clean). */
 header h1 span {
     background: none;
@@ -293,3 +292,41 @@ header h1 span {
     html { scroll-behavior: auto; }
     body::before { animation: none; }
 }
+
+/* ---------- 10. Typography lock ----------
+   One family, many weights. Two geometric sans-serifs side by side give no
+   contrast axis, so Manrope carries both display and body; hierarchy comes
+   from weight and size. Tightened tracking is what makes large headings read
+   as designed rather than as default browser output. */
+body, input, select, textarea, button {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+h1, h2, h3,
+.hx-title, .hx-section-title, .landing-title,
+.explainer-title, .section-title, .tool-card h2, .cat-title {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+}
+
+/* Even line lengths on headings, fewer orphans in prose. */
+h1, h2, h3, .hx-title, .landing-title { text-wrap: balance; }
+p, li, .standfirst, .hx-sub { text-wrap: pretty; }
+
+/* Readable measure. Long-form prose past ~75ch is tiring to track. */
+.explainer p, .lr-deep p, .faq-item p, .driver p, .method-note { max-width: 72ch; }
+h1, .hx-title, .landing-title { letter-spacing: -0.034em; }
+h2, .hx-section-title { letter-spacing: -0.026em; }
+
+/* Numerals in results and tables line up in columns rather than wobbling. */
+.result-value, .output-card-value, .rate-val, .hx-stat-num,
+.preview-widget .value-display, td.band, .lr-formula {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+}
+
+/* ---------- 11. Footer: spacing instead of dot separators ----------
+   A row of nine links chained by middle dots reads as clutter. Hide the
+   separators and let the gap do the work. */
+.footer-links { gap: 0.4rem 1.4rem !important; }
+.footer-links .separator { display: none !important; }

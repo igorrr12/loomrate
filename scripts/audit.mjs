@@ -73,7 +73,7 @@ for (const file of files) {
   const urlPath = urlPathFor(file);
   pagePaths.push(urlPath);
 
-  // Markup only — template literals inside <script> are not real links.
+  // Markup only - template literals inside <script> are not real links.
   const markup = html
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<style[\s\S]*?<\/style>/gi, '');
@@ -85,8 +85,8 @@ for (const file of files) {
   if (!title) err(name, 'missing <title>');
   else {
     if (title.length < 25) warn(name, `title very short (${title.length} chars)`);
-    if (title.length > 65) warn(name, `title ${title.length} chars — will truncate in SERPs: "${title}"`);
-    if (titles.has(title)) err(name, `duplicate <title> — also on ${titles.get(title)}`);
+    if (title.length > 65) warn(name, `title ${title.length} chars - will truncate in SERPs: "${title}"`);
+    if (titles.has(title)) err(name, `duplicate <title> - also on ${titles.get(title)}`);
     else titles.set(title, name);
   }
 
@@ -95,8 +95,8 @@ for (const file of files) {
   if (!desc) err(name, 'missing meta description');
   else {
     if (desc.length < 100) warn(name, `meta description short (${desc.length} chars)`);
-    if (desc.length > 165) warn(name, `meta description ${desc.length} chars — will truncate`);
-    if (descs.has(desc)) err(name, `duplicate meta description — also on ${descs.get(desc)}`);
+    if (desc.length > 165) warn(name, `meta description ${desc.length} chars - will truncate`);
+    if (descs.has(desc)) err(name, `duplicate meta description - also on ${descs.get(desc)}`);
     else descs.set(desc, name);
   }
 
@@ -132,7 +132,7 @@ for (const file of files) {
   if (title && /\|\s*Loomrate\s*\|/i.test(title)) err(name, `<title> has a doubled brand suffix: "${title}"`);
 
   /* --- theme conventions (CLAUDE.md) --- */
-  if (!/localStorage\.getItem\('fpa_theme'\)/.test(html)) warn(name, 'no pre-paint theme script — will flash on load');
+  if (!/localStorage\.getItem\('fpa_theme'\)/.test(html)) warn(name, 'no pre-paint theme script - will flash on load');
   if (/<body[^>]+data-theme=/i.test(html)) err(name, 'data-theme hard-coded on <body> (must live on <html>)');
   if (!/assets\/loomrate-enhance\.css/.test(html)) err(name, 'missing shared enhancement stylesheet');
 

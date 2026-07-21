@@ -104,7 +104,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -259,7 +259,7 @@
         }
 
         body {
-            font-family: 'DM Sans', system-ui, sans-serif;
+            font-family: 'Manrope', system-ui, sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.6;
@@ -336,7 +336,7 @@
         }
 
         header h1 {
-            font-family: 'Fraunces', 'DM Sans', serif;
+            font-family: 'Manrope', system-ui, sans-serif;
             font-weight: 600;
             font-size: 2.5rem;
             color: var(--text);
@@ -350,11 +350,7 @@
             color: inherit;
         }
 
-        header h1 span {
-            background: linear-gradient(135deg, var(--accent), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        header h1 span { color: var(--accent); }
 
         header p {
             font-size: 1.05rem;
@@ -664,7 +660,7 @@
         }
 
         .output-card-value {
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Manrope', system-ui, sans-serif;
             font-size: 1.4rem;
             font-weight: 700;
             color: var(--text);
@@ -680,7 +676,6 @@
 
         .output-card.recommended-card {
             grid-column: 1 / -1;
-            border-left: 3px solid var(--gold);
             background: linear-gradient(to right, var(--gold-dim), transparent);
         }
 
@@ -863,7 +858,6 @@
             align-items: center;
             background: var(--input-bg);
             border: 1px solid var(--border);
-            border-left: 3px solid transparent;
             border-radius: 10px;
             padding: 1rem 1.15rem;
             cursor: pointer;
@@ -1481,8 +1475,8 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="/assets/loomrate-enhance.css">
-    <script src="/assets/loomrate-enhance.js" defer></script>
+    <link rel="stylesheet" href="/assets/loomrate-enhance.css?v=7740a52d">
+    <script src="/assets/loomrate-enhance.js?v=6df47d6c" defer></script>
 </head>
 
 <body>
@@ -2205,22 +2199,22 @@
                             </tr>
                             <tr style="border-bottom: 1px solid var(--border);">
                                 <td style="padding: 0.55rem 0.25rem;">Cloud sync across devices</td>
-                                <td style="text-align: center; padding: 0.55rem 0.25rem;">&ndash;</td>
+                                <td style="text-align: center; padding: 0.55rem 0.25rem;">-</td>
                                 <td style="text-align: center; padding: 0.55rem 0.25rem;">✓</td>
                             </tr>
                             <tr style="border-bottom: 1px solid var(--border);">
                                 <td style="padding: 0.55rem 0.25rem;">Non-billable hour breakdown</td>
-                                <td style="text-align: center; padding: 0.55rem 0.25rem;">&ndash;</td>
+                                <td style="text-align: center; padding: 0.55rem 0.25rem;">-</td>
                                 <td style="text-align: center; padding: 0.55rem 0.25rem;">✓</td>
                             </tr>
                             <tr style="border-bottom: 1px solid var(--border);">
                                 <td style="padding: 0.55rem 0.25rem;">Client analytics & trend charts</td>
-                                <td style="text-align: center; padding: 0.55rem 0.25rem;">&ndash;</td>
+                                <td style="text-align: center; padding: 0.55rem 0.25rem;">-</td>
                                 <td style="text-align: center; padding: 0.55rem 0.25rem;">✓</td>
                             </tr>
                             <tr style="border-bottom: 1px solid var(--border);">
                                 <td style="padding: 0.55rem 0.25rem;">CSV import/export</td>
-                                <td style="text-align: center; padding: 0.55rem 0.25rem;">&ndash;</td>
+                                <td style="text-align: center; padding: 0.55rem 0.25rem;">-</td>
                                 <td style="text-align: center; padding: 0.55rem 0.25rem;">✓</td>
                             </tr>
                             <tr>
@@ -2536,7 +2530,7 @@
                 // dismal hourly rate can never produce a misleadingly high score,
                 // regardless of total profit size.
                 let rateCap = 10;
-                if      (trueHourlyRate < 0)   rateCap = 1;  // Negative — floor at 1
+                if      (trueHourlyRate < 0)   rateCap = 1;  // Negative - floor at 1
                 else if (trueHourlyRate < 10)  rateCap = 3;  // < $10/hr → "Barely worth it" max
                 else if (trueHourlyRate < 20)  rateCap = 5;  // < $20/hr → "Acceptable" max
                 else if (trueHourlyRate < 35)  rateCap = 7;  // < $35/hr → capped below "Strong"
@@ -2547,7 +2541,7 @@
                 let verdict = '';
                 if      (score >= 8) verdict = 'Strong project';
                 else if (score >= 6) verdict = 'Acceptable, but review your pricing';
-                else if (score >= 3) verdict = 'Barely worth it — raise your rates';
+                else if (score >= 3) verdict = 'Barely worth it - raise your rates';
                 else                 verdict = 'This project cost you money in real terms';
 
                 let scoreColorClass = 'score-theme-red';
@@ -3047,10 +3041,10 @@
                 let rowClass = '';
                 let label = '';
                 if (bestClient && c.name === bestClient.name) {
-                    rowClass = 'style="background: var(--mint-bg); border-left: 3px solid var(--mint);"';
+                    rowClass = 'style="background: var(--mint-bg); border: 1px solid var(--mint);"';
                     label = ' <span style="font-size: 0.65rem; font-weight: 700; color: var(--mint); background: var(--mint-glow); padding: 0.1rem 0.3rem; border-radius: 4px; margin-left: 0.35rem;">BEST</span>';
                 } else if (worstClient && c.name === worstClient.name) {
-                    rowClass = 'style="background: var(--rose-bg); border-left: 3px solid var(--rose);"';
+                    rowClass = 'style="background: var(--rose-bg); border: 1px solid var(--rose);"';
                     label = ' <span style="font-size: 0.65rem; font-weight: 700; color: var(--rose); background: var(--rose-glow); padding: 0.1rem 0.3rem; border-radius: 4px; margin-left: 0.35rem;">WORST</span>';
                 }
 
@@ -3250,7 +3244,7 @@
                             position: 'top',
                             labels: {
                                 color: textColor,
-                                font: { family: 'DM Sans', weight: 600, size: 11 },
+                                font: { family: 'Manrope', weight: 600, size: 11 },
                                 padding: 15
                             }
                         },
@@ -3263,8 +3257,8 @@
                             padding: 10,
                             cornerRadius: 8,
                             displayColors: true,
-                            titleFont: { family: 'DM Sans', size: 13, weight: 'bold' },
-                            bodyFont: { family: 'DM Sans', size: 12 },
+                            titleFont: { family: 'Manrope', size: 13, weight: 'bold' },
+                            bodyFont: { family: 'Manrope', size: 12 },
                             callbacks: {
                                 label: function (context) {
                                     let label = context.dataset.label || '';
@@ -3288,7 +3282,7 @@
                             grid: { color: borderColor, drawOnChartArea: false },
                             ticks: {
                                 color: textMutedColor,
-                                font: { family: 'DM Sans', size: 10 },
+                                font: { family: 'Manrope', size: 10 },
                                 maxRotation: 45,
                                 autoSkip: true,
                                 maxTicksLimit: 12
@@ -3300,14 +3294,14 @@
                             grid: { color: borderColor },
                             ticks: {
                                 color: textMutedColor,
-                                font: { family: 'DM Sans', size: 10 },
+                                font: { family: 'Manrope', size: 10 },
                                 callback: function (value) { return '$' + value; }
                             },
                             title: {
                                 display: true,
                                 text: 'Net Profit ($)',
                                 color: textColor,
-                                font: { family: 'DM Sans', weight: 600, size: 11 }
+                                font: { family: 'Manrope', weight: 600, size: 11 }
                             }
                         },
                         yHourlyRate: {
@@ -3316,14 +3310,14 @@
                             grid: { drawOnChartArea: false },
                             ticks: {
                                 color: textMutedColor,
-                                font: { family: 'DM Sans', size: 10 },
+                                font: { family: 'Manrope', size: 10 },
                                 callback: function (value) { return '$' + value + '/hr'; }
                             },
                             title: {
                                 display: true,
                                 text: 'Hourly Rate ($/hr)',
                                 color: textColor,
-                                font: { family: 'DM Sans', weight: 600, size: 11 }
+                                font: { family: 'Manrope', weight: 600, size: 11 }
                             }
                         }
                     }
@@ -3806,7 +3800,7 @@
                 drawCardTable('Project Inputs', 20, 54, 80, 84, inputsData);
                 drawCardTable('Performance Metrics', 110, 54, 80, 84, perfData);
 
-                // 6. Scoreboard Card (Y = 146) — height 52pt to fit long verdicts
+                // 6. Scoreboard Card (Y = 146) - height 52pt to fit long verdicts
                 let sc = [22, 101, 52];       // green
                 let sc_bg = [243, 248, 244];
                 let sc_badge = [22, 101, 52];
@@ -3843,7 +3837,7 @@
                 doc.setFont('helvetica', 'normal');
                 doc.text('/ 10', badgeX + badgeSize / 2, badgeY + 29, { align: 'center' });
 
-                // Verdict headline — wrap if too long
+                // Verdict headline - wrap if too long
                 const verdictX = badgeX + badgeSize + 8;   // 68
                 const verdictMaxW = 190 - verdictX - 4;     // room to right margin
                 doc.setFont('helvetica', 'bold');
@@ -3852,7 +3846,7 @@
                 const verdictLines = doc.splitTextToSize(r.verdict, verdictMaxW);
                 doc.text(verdictLines, verdictX, cardY + 15);
 
-                // Description text — two fixed lines below verdict
+                // Description text - two fixed lines below verdict
                 const descY = cardY + 15 + verdictLines.length * 6.5;
                 doc.setFont('helvetica', 'normal');
                 doc.setFontSize(8.5);
