@@ -61,7 +61,17 @@ Order matters: the generators rewrite HTML, so `version-assets.mjs` has to re-st
 
 ## Design conventions
 
-The visual language is deliberately constrained; these are the rules the audits enforce.
+The visual language is **"ledger"**: this product answers money questions, so it is set like a financial document rather than a SaaS advertisement. `assets/loomrate-enhance.css` is the whole system and is the file to edit for anything site-wide.
+
+- **Rules, not boxes.** Hairline rules and whitespace do the grouping. A `.card` is reserved for genuinely interactive surfaces (the calculators), where elevation means "this is an instrument you operate". Reference content uses `.panel`, which has no border at all. Boxing every block flattens hierarchy into a pile of widgets.
+- **Numbers are the hierarchy.** Every figure gets `tabular-nums` so columns align. The answer in each calculator is the largest type on the page and the only accent fill.
+- **One accent, functional only.** Emerald means action, active, or positive. It is never ambient. Gold is a legacy token; do not reintroduce it as decoration.
+- **No ambient decoration.** No drifting gradient blobs, no grain overlay, no backdrop-blur outside modals, no light-sweep on buttons, no hover levitation, no glow. These were removed deliberately; `body::before`/`::after` animation is neutralised centrally.
+- **Left-aligned mastheads.** Generated pages align every block to one left edge. A centred header breaks the edge everything else aligns to.
+- **No uppercase tracked micro-labels.** Field labels, table headers, and tab labels are sentence case. The tracked all-caps kicker is the single most saturated AI-design tell.
+- Body copy sits at 72ch; display headings clamp at 3.6rem with tracking no tighter than -0.035em.
+
+These are the rules the audits enforce.
 
 - **One typeface.** Manrope, weights 400-800, for both display and body. Two geometric sans-serifs side by side give no contrast axis, so hierarchy comes from weight and size instead. A single family is also one font request rather than two.
 - **No em or en dashes** anywhere in visible copy. Use a spaced hyphen. This is the most recognisable machine-writing signature and `audit-design.mjs` counts them.

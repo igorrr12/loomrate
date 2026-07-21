@@ -117,7 +117,7 @@ function professionPage(p) {
   const body = `        <p style="font-size:1.02rem;">${esc(p.intro)}</p>
 
         <h2>Freelance ${esc(p.lower)} rates by experience level</h2>
-        <div class="card">
+        <div class="panel">
             <div class="table-wrap">
                 <table>
                     <thead>
@@ -179,7 +179,7 @@ ${tierRows}
         </div>
 
         <h2>Typical ${esc(p.lower)} project fees</h2>
-        <div class="card">
+        <div class="panel">
             <div class="table-wrap">
                 <table>
                     <thead>
@@ -196,7 +196,7 @@ ${projectRows}
 ${drivers}
 
         <h2>Pricing mistakes that cost ${esc(p.plural)} the most</h2>
-        <div class="card">
+        <div class="panel">
             <ul class="mistakes">
 ${mistakes}
             </ul>
@@ -210,7 +210,7 @@ ${mistakes}
         </div>
 
         <h2>Frequently asked questions</h2>
-        <div class="card">
+        <div class="panel">
 ${faqHtml}
         </div>
 
@@ -356,7 +356,7 @@ function hubPage() {
   const body = `        <p style="font-size:1.02rem;">Every guide below covers the same ground: what the field pays by experience level, what typical projects go for, what separates the top of the band from the bottom, and a calculator that converts your own income goal into the hourly rate you would need to charge. Averages are a starting point - your expenses, tax rate, and unbillable hours decide whether a rate actually works.</p>
 
         <h2>Median freelance rates at a glance</h2>
-        <div class="card">
+        <div class="panel">
             <div class="table-wrap">
                 <table>
                     <thead>

@@ -1,332 +1,409 @@
 /* ============================================================
-   Loomrate - shared visual enhancement layer
-   Loaded AFTER each page's inline <style>, so it layers polish
-   on top of the existing design system using its own tokens.
-   Purely additive: no structural/behavioural changes.
+   Loomrate - shared design system
+   Loaded AFTER each page's inline <style>, so it defines the
+   real visual language on top of whatever the page ships with.
+   One edit re-skins all 39 pages in both themes.
+
+   Design language: "ledger". This product answers money
+   questions, so it is set like a financial document, not like a
+   SaaS advertisement. Rules organise content instead of boxes,
+   numbers carry the hierarchy, and the accent is functional
+   (action, active, positive) rather than decorative. There is no
+   ambient glow, no grain, no sheen, and nothing levitates.
    ============================================================ */
 
 /* ============================================================
-   1. NEW PALETTE - "Verdant Capital"
-   Premium near-black + vivid emerald/lime (money & profit) with
-   gold as the luxury secondary. Overrides the original amber/navy
-   tokens site-wide. Defined here (loaded after each page's inline
-   <style>) so one edit re-skins all 13 pages in both themes.
+   1. PALETTE - "Verdant Capital"
+   Near-black + emerald. Brand identity, preserved.
    ============================================================ */
 
-/* ---- LIGHT: Quiet luxury, cool paper ---- */
 :root {
-    --bg: #F4F7F4;
+    --bg: #F7F8F7;
+    --bg-sunk: #EFF2F0;
     --card: #FFFFFF;
     --card-raised: #FFFFFF;
-    --card-border: rgba(4, 120, 87, 0.12);
-    --card-border-hover: rgba(4, 120, 87, 0.32);
+    --card-border: rgba(11, 31, 24, 0.10);
+    --card-border-hover: rgba(4, 120, 87, 0.38);
     --accent: #047857;
     --accent-hover: #065F46;
-    --accent-dim: rgba(4, 120, 87, 0.08);
-    --accent-glow: rgba(4, 120, 87, 0.18);
+    --accent-dim: rgba(4, 120, 87, 0.07);
+    --accent-glow: rgba(4, 120, 87, 0.16);
     --on-accent: #FFFFFF;
     --gold: #B7791F;
-    --gold-dim: rgba(183, 121, 31, 0.10);
+    --gold-dim: rgba(183, 121, 31, 0.09);
     --gold-text: #8A5A12;
     --text: #0B1F18;
     --text-dim: #3A4D45;
     --text-muted: #5E6F67;
-    --border: rgba(11, 31, 24, 0.08);
-    --input-bg: #EEF3EE;
-    --input-border: rgba(11, 31, 24, 0.12);
+    --border: rgba(11, 31, 24, 0.10);
+    --border-strong: rgba(11, 31, 24, 0.18);
+    --input-bg: #FFFFFF;
+    --input-border: rgba(11, 31, 24, 0.18);
     --input-focus-border: var(--accent);
     --input-focus-shadow: rgba(4, 120, 87, 0.15);
-    --shadow: 0 1px 3px rgba(7, 24, 17, 0.04), 0 6px 20px rgba(7, 24, 17, 0.06);
-    --shadow-md: 0 6px 18px rgba(7, 24, 17, 0.07), 0 18px 50px rgba(7, 24, 17, 0.10);
-    --gradient-line: linear-gradient(90deg, var(--accent), #65A30D, transparent);
-    --bg-glow1: rgba(4, 120, 87, 0.08);
-    --bg-glow2: rgba(101, 163, 13, 0.06);
-    --bg-glow3: rgba(183, 121, 31, 0.045);
-    --toggle-bg: rgba(11, 31, 24, 0.05);
-    --toggle-hover: rgba(11, 31, 24, 0.10);
-    --grain-opacity: 0.022;
-    --lr-sheen: rgba(255, 255, 255, 0.6);
+    --shadow: 0 1px 2px rgba(7, 24, 17, 0.05);
+    --shadow-md: 0 2px 4px rgba(7, 24, 17, 0.05), 0 8px 24px rgba(7, 24, 17, 0.06);
+    --gradient-line: var(--border);
+    --bg-glow1: transparent;
+    --bg-glow2: transparent;
+    --bg-glow3: transparent;
+    --toggle-bg: rgba(11, 31, 24, 0.04);
+    --toggle-hover: rgba(11, 31, 24, 0.08);
+    --grain-opacity: 0;
+    --lr-sheen: transparent;
     --lr-ring: var(--accent-glow);
-    --lr-accent2: #65A30D;
+    --lr-accent2: #047857;
+    --positive: #047857;
+    --negative: #B42318;
 }
 
-/* ---- DARK: Near-black, electric emerald ---- */
 [data-theme="dark"] {
-    --bg: #07080B;
-    --card: #111319;
-    --card-raised: #161922;
-    --card-border: rgba(52, 211, 153, 0.10);
-    --card-border-hover: rgba(52, 211, 153, 0.34);
+    --bg: #08090C;
+    --bg-sunk: #0C0E12;
+    --card: #101216;
+    --card-raised: #14171C;
+    --card-border: rgba(255, 255, 255, 0.09);
+    --card-border-hover: rgba(52, 211, 153, 0.40);
     --accent: #34D399;
     --accent-hover: #6EE7B7;
-    --accent-dim: rgba(52, 211, 153, 0.14);
-    --accent-glow: rgba(52, 211, 153, 0.32);
-    --on-accent: #052E22;
+    --accent-dim: rgba(52, 211, 153, 0.12);
+    --accent-glow: rgba(52, 211, 153, 0.26);
+    --on-accent: #04231A;
     --gold: #FBBF24;
-    --gold-dim: rgba(251, 191, 36, 0.12);
+    --gold-dim: rgba(251, 191, 36, 0.10);
     --gold-text: #FCD34D;
-    --text: #E9F3EC;
-    --text-dim: #9DB0A6;
-    /* Lightened from #6B7C73, which measured 4.20:1 on --card and failed
-       WCAG AA for body text. This clears 4.5:1 on bg, card and card-raised. */
-    --text-muted: #778A80;
-    --border: rgba(255, 255, 255, 0.07);
-    --input-bg: rgba(255, 255, 255, 0.035);
-    --input-border: rgba(255, 255, 255, 0.10);
+    --text: #ECF2EE;
+    --text-dim: #A2B3AA;
+    /* Measured: clears WCAG AA 4.5:1 on --bg, --card and --card-raised. */
+    --text-muted: #7C8F85;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --input-bg: rgba(255, 255, 255, 0.03);
+    --input-border: rgba(255, 255, 255, 0.14);
     --input-focus-border: var(--accent);
     --input-focus-shadow: rgba(52, 211, 153, 0.20);
-    --shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 10px 36px rgba(0, 0, 0, 0.45);
-    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45), 0 20px 60px rgba(0, 0, 0, 0.55);
-    --gradient-line: linear-gradient(90deg, #34D399, #A3E635, transparent);
-    --bg-glow1: rgba(52, 211, 153, 0.13);
-    --bg-glow2: rgba(163, 230, 53, 0.07);
-    --bg-glow3: rgba(251, 191, 36, 0.05);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 12px 32px rgba(0, 0, 0, 0.35);
+    --gradient-line: var(--border);
+    --bg-glow1: transparent;
+    --bg-glow2: transparent;
+    --bg-glow3: transparent;
     --toggle-bg: rgba(255, 255, 255, 0.05);
     --toggle-hover: rgba(255, 255, 255, 0.10);
-    --grain-opacity: 0.016;
-    --lr-sheen: rgba(255, 255, 255, 0.18);
+    --grain-opacity: 0;
+    --lr-sheen: transparent;
     --lr-ring: var(--accent-glow);
-    --lr-accent2: #A3E635;
+    --lr-accent2: #34D399;
+    --positive: #34D399;
+    --negative: #F97066;
 }
 
-/* Keep text legible on the now-vivid accent fills (buttons, active tabs).
-   Light = white on deep emerald; dark = near-black on electric emerald. */
-.btn-primary,
-.btn-giant,
-.calc-tab.active,
-.tab.active,
+/* Scales. One radius system, one spacing rhythm, used everywhere. */
+:root {
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 14px;
+    --sp-1: 0.25rem;  --sp-2: 0.5rem;   --sp-3: 0.75rem;
+    --sp-4: 1rem;     --sp-6: 1.5rem;   --sp-8: 2rem;
+    --sp-12: 3rem;    --sp-16: 4rem;    --sp-24: 6rem;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Text on accent fills stays legible in both themes. */
+.btn-primary, .btn-giant, .calc-tab.active, .tab.active,
 .preview-slider::-webkit-slider-thumb,
 .preview-slider::-moz-range-thumb { color: var(--on-accent); }
 
-/* A second, larger drifting glow layer for extra dimension.
-   Sits behind everything; never intercepts pointer events. */
-body::before {
-    animation: lrGlowDrift 22s ease-in-out infinite alternate;
-}
+/* ============================================================
+   2. Canvas
+   ============================================================ */
 
-@keyframes lrGlowDrift {
-    0%   { transform: translate3d(0, 0, 0) scale(1); }
-    100% { transform: translate3d(0, -1.4%, 0) scale(1.05); }
-}
-
-/* ---------- 2. Global niceties ---------- */
-html { scroll-behavior: smooth; }
-
-/* Paint the root canvas with the themed background so there's no flash of
-   white/light before <body> renders. The theme is applied to <html> by a
-   blocking inline script in each page's <head>, before first paint. */
-html { background-color: var(--bg); }
+html { scroll-behavior: smooth; background-color: var(--bg); }
 [data-theme="dark"] { color-scheme: dark; }
 
-::selection {
-    background: var(--accent);
-    color: #fff;
-}
+/* No ambient glow, no grain, no drifting blobs. The decorative layers
+   the pages ship with are neutralised here rather than in 39 files. */
+body::before, body::after { animation: none !important; }
+body::after { opacity: 0 !important; }
 
-/* Refined scrollbar (WebKit + Firefox) */
-* { scrollbar-width: thin; scrollbar-color: var(--card-border-hover) transparent; }
-*::-webkit-scrollbar { width: 11px; height: 11px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb {
-    background: var(--card-border-hover);
+    background: var(--border-strong);
     border-radius: 99px;
     border: 3px solid transparent;
     background-clip: padding-box;
 }
-*::-webkit-scrollbar-thumb:hover { background: var(--accent); background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--text-muted); background-clip: padding-box; }
 
-/* Consistent keyboard focus ring everywhere */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-[tabindex]:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: var(--r-sm);
 }
 
-/* ---------- 3. Buttons: depth + animated sheen ---------- */
-.btn-primary,
-.btn-giant {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-}
+/* ============================================================
+   3. Typography
+   One family, weight and size carry hierarchy.
+   ============================================================ */
 
-/* Diagonal light sweep on hover */
-.btn-primary::after,
-.btn-giant::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, transparent 30%, var(--lr-sheen) 48%, transparent 66%);
-    transform: translateX(-120%);
-    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: -1;
-    pointer-events: none;
-}
-
-.btn-primary:hover::after,
-.btn-giant:hover::after { transform: translateX(120%); }
-
-.btn-primary { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.2s ease; }
-.btn-primary:hover { transform: translateY(-1px); }
-
-.btn-secondary { transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
-.btn-secondary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); }
-
-/* ---------- 4. Cards: layered elevation ---------- */
-/* Generic panels - richer resting shadow, smoother transitions.
-   No transform, so large form panels (calculator) stay put. */
-.card {
-    transition: box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.card:hover { box-shadow: var(--shadow-md); }
-
-/* Clickable / marketing content cards - lift + accent crown */
-.tool-card,
-.post-card,
-.explainer-card {
-    position: relative;
-    overflow: hidden;
-}
-.tool-card::before,
-.post-card::before,
-.explainer-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--gold));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.tool-card:hover,
-.post-card:hover,
-.explainer-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--card-border-hover);
-    box-shadow: var(--shadow-md);
-}
-.tool-card:hover::before,
-.post-card:hover::before,
-.explainer-card:hover::before { transform: scaleX(1); }
-
-/* Tool-page result tiles & content items - gentle, no jump */
-.output-card,
-.faq-item,
-.glossary-item {
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-}
-.output-card:hover {
-    border-color: var(--card-border-hover);
-    box-shadow: var(--shadow);
-}
-.faq-item:hover,
-.glossary-item:hover { border-color: var(--card-border-hover); }
-
-/* Tool-page hero/preview widgets feel a touch more premium */
-.preview-widget { box-shadow: var(--shadow-md); }
-
-/* ---------- 5. Inputs: soft focus glow ---------- */
-input:not([type="range"]):focus,
-select:focus,
-textarea:focus {
-    box-shadow: 0 0 0 4px var(--lr-ring);
-}
-
-/* ---------- 6. Links: animated underline for inline content links ---------- */
-.lr-link, .prose a, .content a:not(.btn) {
-    background-image: linear-gradient(var(--accent), var(--accent));
-    background-size: 0% 1.5px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.3s ease;
-    text-decoration: none;
-}
-.lr-link:hover, .prose a:hover, .content a:not(.btn):hover { background-size: 100% 1.5px; }
-
-/* ---------- 7. Section headings: subtle gradient sheen on display titles ---------- */
-.explainer-title,
-.section-title {
-    color: var(--text);
-}
-
-/* Page-title accent spans: solid emerald (no gold gradient - the brand
-   identity now lives in the logo, so headings stay clean). */
-header h1 span {
-    background: none;
-    -webkit-text-fill-color: var(--accent);
-    color: var(--accent);
-}
-
-/* ---------- 8. Scroll-reveal (driven by loomrate-enhance.js) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-    .lr-in {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        will-change: opacity, transform;
-    }
-    .lr-in.lr-shown {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-/* ---------- 9. Responsive polish ---------- */
-@media (max-width: 640px) {
-    /* Keep the giant hero title from overflowing on phones */
-    .landing-title { font-size: clamp(2.5rem, 11vw, 3.25rem) !important; }
-    .landing-tagline { font-size: 1.2rem !important; }
-    .btn-giant { width: 100%; }
-    .preview-widget { box-shadow: var(--shadow); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    body::before { animation: none; }
-}
-
-/* ---------- 10. Typography lock ----------
-   One family, many weights. Two geometric sans-serifs side by side give no
-   contrast axis, so Manrope carries both display and body; hierarchy comes
-   from weight and size. Tightened tracking is what makes large headings read
-   as designed rather than as default browser output. */
 body, input, select, textarea, button {
     font-family: 'Manrope', system-ui, -apple-system, sans-serif;
 }
-h1, h2, h3,
+
+h1, h2, h3, h4,
 .hx-title, .hx-section-title, .landing-title,
 .explainer-title, .section-title, .tool-card h2, .cat-title {
     font-family: 'Manrope', system-ui, -apple-system, sans-serif;
     font-weight: 700;
-    letter-spacing: -0.022em;
+    color: var(--text);
 }
 
-/* Even line lengths on headings, fewer orphans in prose. */
+h1, .hx-title, .landing-title { letter-spacing: -0.034em; line-height: 1.06; }
+h2, .hx-section-title, .explainer-title, .section-title { letter-spacing: -0.026em; line-height: 1.18; }
+h3, h4 { letter-spacing: -0.014em; }
+
 h1, h2, h3, .hx-title, .landing-title { text-wrap: balance; }
 p, li, .standfirst, .hx-sub { text-wrap: pretty; }
 
-/* Readable measure. Long-form prose past ~75ch is tiring to track. */
-.explainer p, .lr-deep p, .faq-item p, .driver p, .method-note { max-width: 72ch; }
-h1, .hx-title, .landing-title { letter-spacing: -0.034em; }
-h2, .hx-section-title { letter-spacing: -0.026em; }
+/* Readable measure on long-form prose. */
+.explainer p, .lr-deep p, .faq-item p, .driver p, .method-note,
+.standfirst, article p { max-width: 72ch; }
 
-/* Numerals in results and tables line up in columns rather than wobbling. */
+/* Every figure in the product is a number you compare against another
+   number, so they all get tabular figures. */
 .result-value, .output-card-value, .rate-val, .hx-stat-num,
-.preview-widget .value-display, td.band, .lr-formula {
+.preview-widget .value-display, td, th, .lr-formula, .formula,
+.input-control, input[type="number"], .q-amount, .hx-stat-num span {
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum" 1;
 }
 
-/* ---------- 11. Footer: spacing instead of dot separators ----------
-   A row of nine links chained by middle dots reads as clutter. Hide the
-   separators and let the gap do the work. */
-.footer-links { gap: 0.4rem 1.4rem !important; }
+/* ============================================================
+   4. Surfaces
+   Cards are used where elevation means something. Elsewhere,
+   rules and space do the grouping.
+   ============================================================ */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r-lg);
+    box-shadow: none;
+    transition: border-color 0.2s ease;
+}
+.card:hover { box-shadow: none; }
+
+/* Marketing / navigational cards: the only hover that moves is the border
+   and a hairline of accent. Nothing levitates, nothing sweeps. */
+.tool-card, .post-card, .explainer-card, .related-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--r-lg);
+    box-shadow: none;
+    transition: border-color 0.18s ease, background 0.18s ease;
+}
+.tool-card::before, .post-card::before, .explainer-card::before { content: none; }
+.tool-card:hover, .post-card:hover, .explainer-card:hover, .related-card:hover {
+    transform: none;
+    border-color: var(--card-border-hover);
+    background: var(--card-raised);
+    box-shadow: none;
+}
+
+.output-card, .faq-item, .glossary-item {
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.output-card:hover { border-color: var(--card-border-hover); box-shadow: none; }
+.faq-item:hover, .glossary-item:hover { border-color: transparent; }
+
+.preview-widget { box-shadow: none; }
+
+/* ============================================================
+   5. Buttons
+   Solid, quiet, no sheen sweep. Press is the only physical cue.
+   ============================================================ */
+
+.btn-primary::after, .btn-giant::after { content: none; }
+
+.btn, .btn-primary, .btn-secondary, .btn-giant,
+.hx-btn-primary, .hx-btn-ghost {
+    border-radius: var(--r-md);
+    font-weight: 650;
+    letter-spacing: -0.008em;
+    transition: background 0.16s ease, border-color 0.16s ease,
+                color 0.16s ease, filter 0.16s ease;
+}
+.btn-primary, .hx-btn-primary {
+    background: var(--accent);
+    background-image: none;
+    color: var(--on-accent);
+    border: 1px solid var(--accent);
+    box-shadow: none;
+}
+.btn-primary:hover, .hx-btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: none;
+    filter: none;
+    box-shadow: none;
+}
+.btn-primary:active, .hx-btn-primary:active,
+.btn-secondary:active, .hx-btn-ghost:active { transform: translateY(0.5px); }
+
+.btn-secondary, .hx-btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.btn-secondary:hover, .hx-btn-ghost:hover {
+    background: var(--toggle-bg);
+    border-color: var(--text-muted);
+    transform: none;
+    box-shadow: none;
+}
+
+/* ============================================================
+   6. Inputs
+   ============================================================ */
+
+.input-control, input:not([type="range"]), select, textarea {
+    border-radius: var(--r-sm);
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:not([type="range"]):focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--lr-ring);
+    outline: none;
+}
+label { color: var(--text-dim); }
+
+/* ============================================================
+   7. Tables
+   This site is largely rate tables. They are the product, so they
+   get real typographic treatment: hairline rules, no vertical
+   borders, no zebra, aligned figures.
+   ============================================================ */
+
+table { border-collapse: collapse; width: 100%; }
+thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    text-align: left;
+    padding: 0 var(--sp-4) var(--sp-3);
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+}
+tbody td {
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: baseline;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr { transition: background 0.14s ease; }
+tbody tr:hover { background: var(--bg-sunk); }
+td.tier { color: var(--text); font-weight: 650; }
+td.band { color: var(--text); font-weight: 700; }
+td.note { color: var(--text-muted); }
+
+/* ============================================================
+   8. Links
+   ============================================================ */
+
+a { color: var(--accent); }
+.lr-link, .prose a, .content a:not(.btn) {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    text-decoration: none;
+    transition: background-size 0.2s ease, color 0.2s ease;
+}
+.lr-link:hover, .prose a:hover, .content a:not(.btn):hover { color: var(--accent-hover); }
+
+.explainer-title, .section-title { color: var(--text); }
+header h1 span { background: none; -webkit-text-fill-color: var(--accent); color: var(--accent); }
+
+/* ============================================================
+   9. Motion
+   Reveal only, and only once. Reduced-motion ships the content
+   visible rather than animating it in.
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+    .lr-in {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .lr-in.lr-shown { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================================
+   10. Footer
+   ============================================================ */
+
+.app-footer { border-top: 1px solid var(--border); }
+.footer-links { gap: var(--sp-2) var(--sp-6) !important; }
 .footer-links .separator { display: none !important; }
+
+/* ============================================================
+   12. Reconciliation
+   The hand-written tool pages carry their own inline styles from
+   before this system existed. Rather than edit four files, the
+   few rules that still contradict it are settled here.
+   ============================================================ */
+
+/* Featured result tiles shipped a gold wash; one accent only. */
+.output-card.featured {
+    background: var(--bg-sunk);
+    background-image: none;
+    border: 1px solid var(--border);
+}
+.output-card.featured .output-card-value { color: var(--accent); }
+
+.lr-faq, .calc-tab.active, .preview-widget, .q-card { box-shadow: none; }
+.lr-formula, .formula { background: var(--bg-sunk); }
+
+/* Uppercase tracked micro-labels are the section-eyebrow tell. These are
+   functional field labels, so they keep their size but lose the costume. */
+.output-card-label, .result-label, .rate-label, .preview-widget-title,
+.input-group label, .calc-tab, th, .gauge-head, .meta {
+    text-transform: none;
+    letter-spacing: 0;
+}
+.output-card-label, .result-label, .rate-label,
+.preview-widget-title, .input-group label { font-size: 0.8rem; font-weight: 600; }
+
+/* ============================================================
+   11. Responsive
+   ============================================================ */
+
+@media (max-width: 640px) {
+    .landing-title { font-size: clamp(2.25rem, 10vw, 3rem) !important; }
+    .landing-tagline { font-size: 1.1rem !important; }
+    .btn-giant { width: 100%; }
+    thead th, tbody td { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+}
