@@ -175,6 +175,22 @@
             header h1 { font-size: 1.7rem; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+        .lr-deep { margin: 3rem 0 2rem; }
+        .lr-deep h2 { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 600; color: var(--text); margin: 2.25rem 0 0.8rem; line-height: 1.25; }
+        .lr-deep h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin: 0 0 0.4rem; }
+        .lr-deep p { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin-bottom: 0.9rem; }
+        .lr-deep ul { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin: 0 0 1rem 1.15rem; }
+        .lr-deep li { margin-bottom: 0.5rem; }
+        .lr-deep a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--accent); }
+        .lr-formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.85; background: var(--input-bg, rgba(0,0,0,0.04)); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; white-space: pre; }
+        .lr-faq { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.75rem 1.9rem; box-shadow: var(--shadow); }
+        .lr-faq-item { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
+        .lr-faq-item:first-child { padding-top: 0; }
+        .lr-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .lr-faq-item p { margin: 0; font-size: 0.94rem; }
+        .lr-disclaimer { font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.75rem; }
+        @media (max-width: 640px) { .lr-faq { padding: 1.3rem 1.15rem; } .lr-formula { font-size: 0.74rem; } }
     </style>
     <!-- Loomrate shared enhancement layer -->
     <script>
@@ -191,6 +207,47 @@
     </script>
     <link rel="stylesheet" href="/assets/loomrate-enhance.css">
     <script src="/assets/loomrate-enhance.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://www.loomrate.com/day-rate-calculator#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate my day rate from my hourly rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply your hourly rate by the number of billable hours in a day — commonly 7 or 8 — then add a premium of 10–25% where the booking is on a fixed date, on-site, or involves travel, because you have blocked the whole day and turned down alternatives for it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many hours is a freelance day rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually 7 or 8 hours, but it must be stated in writing. An undefined \"day\" reliably stretches. Specify the hours, what happens beyond them, and whether travel time counts, before the first booking rather than during the third."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I charge half days?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only with a defined rate, typically 60–70% of a full day rather than 50%. A half day still consumes preparation, travel, and context-switching, and it often blocks the rest of the day from being sold to anyone else."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many billable days can a freelancer expect per year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most independent consultants bill 120–180 days a year out of roughly 250 working days. The gap goes to holiday, sick days, business development, admin, and gaps between contracts. Modelling a day rate against 250 days is the most common way consultants overestimate their annual income."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
@@ -270,6 +327,66 @@
             <p>Day rates are common for consulting and on-site work where a client books your full focus for the day, regardless of exact hours logged. They simplify invoicing but carry the same scope-creep risk as any fixed structure if "a day" quietly stretches longer. This converter assumes a constant hours-per-day input — for a full risk-adjusted profitability view of a real project, run it through the <a href="/calculator">main rate calculator</a>.</p>
         </div>
 
+
+        <section class="lr-deep" data-deep-content>
+            <h2>When a day rate beats an hourly rate</h2>
+            <p>Day rates suit work where a client books your attention rather than your output: on-site consulting, workshops, production days, embedded contract work. They simplify invoicing, they stop clients auditing individual hours, and they signal a different kind of engagement — you are not staffing, you are showing up to solve something.</p>
+            <p>They are a poor fit for open-ended work delivered asynchronously, and a bad fit for anything where "a day" is likely to be interpreted generously by the person paying for it.</p>
+
+            <h2>Define what a day actually means</h2>
+            <p>This is where day-rate pricing goes wrong. Without a written definition, "a day" expands. The version that holds up in practice specifies:</p>
+            <ul>
+                <li><strong>How many hours a day is</strong> — commonly 7 or 8, stated explicitly.</li>
+                <li><strong>What happens past that</strong> — overtime billed pro-rata, or the day ends.</li>
+                <li><strong>Whether travel counts</strong> — travel days are commonly billed at 50%, and travel time within a working day counts as working time.</li>
+                <li><strong>Half-day policy</strong> — a half day is usually 60–70% of a full day, not 50%, because a half day still consumes the surrounding logistics.</li>
+                <li><strong>Minimum booking</strong> — a one-day minimum prevents a full day being fragmented into unbillable pieces.</li>
+                <li><strong>Cancellation terms</strong> — a booked day that is cancelled at short notice cannot be resold, and should be charged.</li>
+            </ul>
+
+            <h2>Converting properly between hourly and daily</h2>
+            <p>Multiplying your hourly rate by eight is the obvious conversion and usually the wrong one. A day rate carries commitments an hourly arrangement does not — you have blocked a whole day, turned down other work for it, and cannot easily backfill if the client's plans move.</p>
+            <pre class="lr-formula">naive:       day rate = hourly × hours per day
+
+better:      day rate = hourly × hours per day × commitment factor
+
+             commitment factor ≈ 1.0   flexible, remote, easily rescheduled
+                                 1.1   fixed date, remote
+                                 1.25  on-site, fixed date, travel involved</pre>
+            <p>Working the other way — a client offers a day rate and you want to know what it is worth — divide by the hours you realistically expect to spend, not the hours in the contract. A $700 day that runs to ten hours is $70/hour, not $87.50.</p>
+
+            <h2>Sanity-check the annual picture</h2>
+            <p>Day rates look generous in isolation and depend entirely on how many days you actually sell. A $900 day rate sounds excellent until it turns out to be 90 billable days a year.</p>
+            <pre class="lr-formula">annual billings = day rate × billable days per year
+
+             250  working days in a year (approx)
+             −30  holiday, sick, public holidays
+             −60  sales, admin, proposals, unbilled work
+             ────
+             160  realistically billable days</pre>
+            <p>Most independent consultants sell between 120 and 180 days a year. Model your rate against that rather than against 250, and compare the result with the <a href="/rates">benchmarks for your profession</a>. For a fuller picture including tax and overhead, use the <a href="/calculator">full rate calculator</a>, or read <a href="/blog/how-to-set-your-freelance-day-rate">how to set your freelance day rate</a>.</p>
+
+            <h2>Frequently asked questions</h2>
+            <div class="lr-faq">
+                <div class="lr-faq-item">
+                    <h3>How do I calculate my day rate from my hourly rate?</h3>
+                    <p>Multiply your hourly rate by the number of billable hours in a day — commonly 7 or 8 — then add a premium of 10–25% where the booking is on a fixed date, on-site, or involves travel, because you have blocked the whole day and turned down alternatives for it.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>How many hours is a freelance day rate?</h3>
+                    <p>Usually 7 or 8 hours, but it must be stated in writing. An undefined &quot;day&quot; reliably stretches. Specify the hours, what happens beyond them, and whether travel time counts, before the first booking rather than during the third.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>Should I charge half days?</h3>
+                    <p>Only with a defined rate, typically 60–70% of a full day rather than 50%. A half day still consumes preparation, travel, and context-switching, and it often blocks the rest of the day from being sold to anyone else.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>How many billable days can a freelancer expect per year?</h3>
+                    <p>Most independent consultants bill 120–180 days a year out of roughly 250 working days. The gap goes to holiday, sick days, business development, admin, and gaps between contracts. Modelling a day rate against 250 days is the most common way consultants overestimate their annual income.</p>
+                </div>
+            </div>
+        </section>
+
         <div style="text-align: center; margin-bottom: 5rem;">
             <a href="/calculator" class="btn btn-primary">Analyze a Real Project</a>
         </div>
@@ -283,9 +400,13 @@
                 <div class="footer-links">
                     <a href="/">Home</a><span class="separator">&middot;</span>
                     <a href="/calculator">Calculator</a><span class="separator">&middot;</span>
+                    <a href="/rates">Rates</a><span class="separator">&middot;</span>
                     <a href="/tools">Tools</a><span class="separator">&middot;</span>
+                    <a href="/blog">Blog</a><span class="separator">&middot;</span>
                     <a href="/faq">FAQ</a><span class="separator">&middot;</span>
-                    <a href="/glossary">Glossary</a>
+                    <a href="/glossary">Glossary</a><span class="separator">&middot;</span>
+                    <a href="/methodology">Methodology</a><span class="separator">&middot;</span>
+                    <a href="/about">About</a>
                 </div>
             </div>
         </footer>

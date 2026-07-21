@@ -175,6 +175,22 @@
             header h1 { font-size: 1.6rem; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+        .lr-deep { margin: 3rem 0 2rem; }
+        .lr-deep h2 { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 600; color: var(--text); margin: 2.25rem 0 0.8rem; line-height: 1.25; }
+        .lr-deep h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin: 0 0 0.4rem; }
+        .lr-deep p { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin-bottom: 0.9rem; }
+        .lr-deep ul { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin: 0 0 1rem 1.15rem; }
+        .lr-deep li { margin-bottom: 0.5rem; }
+        .lr-deep a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--accent); }
+        .lr-formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.85; background: var(--input-bg, rgba(0,0,0,0.04)); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; white-space: pre; }
+        .lr-faq { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.75rem 1.9rem; box-shadow: var(--shadow); }
+        .lr-faq-item { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
+        .lr-faq-item:first-child { padding-top: 0; }
+        .lr-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .lr-faq-item p { margin: 0; font-size: 0.94rem; }
+        .lr-disclaimer { font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.75rem; }
+        @media (max-width: 640px) { .lr-faq { padding: 1.3rem 1.15rem; } .lr-formula { font-size: 0.74rem; } }
     </style>
     <!-- Loomrate shared enhancement layer -->
     <script>
@@ -191,6 +207,47 @@
     </script>
     <link rel="stylesheet" href="/assets/loomrate-enhance.css">
     <script src="/assets/loomrate-enhance.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://www.loomrate.com/freelance-vs-employee#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much more do I need to earn freelancing to match a salary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typically 1.5× to 2× the salary in gross billings. The multiplier covers the employer half of payroll tax, health insurance, retirement contributions, paid leave, business expenses, and the hours you work but cannot bill. Below about 1.4× you are usually taking a real-terms pay cut."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is freelancing worth it financially?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends almost entirely on your billable ratio and your rate. Freelancers who bill 70%+ of their hours at a genuine market rate generally come out ahead, because deductions and rate control compound. Those billing 40–50% at salary-equivalent rates usually do not."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What benefits do freelancers lose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Employer-subsidised health insurance, retirement matching, paid holiday and sick leave, the employer half of payroll taxes, unemployment insurance, and income stability. Some can be replaced — a solo 401(k) allows larger contributions than most employee plans — but they must be priced into your rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do freelancers pay more tax than employees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the payroll side, yes: self-employment tax covers both the employee and employer halves, currently 15.3% on net earnings, though half of it is deductible against income tax. Against that, freelancers deduct legitimate business expenses that employees cannot. Net outcomes vary — this is a question for an accountant, not a calculator."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
@@ -290,6 +347,63 @@
             <p>Employee total compensation = salary + the dollar value of benefits (health insurance, 401(k) match, paid time off) as a percentage of salary. Freelance net income = (billable rate × hours × 50 weeks) − annual business expenses − self-employment tax. This is a simplified model for quick comparison — it doesn't include income tax brackets, state-specific rules, or healthcare premium specifics. For a full breakdown of your freelance project profitability including platform fees and scope creep, use the <a href="/calculator">main calculator</a>.</p>
         </div>
 
+
+        <section class="lr-deep" data-deep-content>
+            <h2>The comparison almost everyone gets wrong</h2>
+            <p>Comparing a freelance rate to a salary by annualising the rate is the most common error in this decision. It puts gross billings on one side of the scale and net compensation on the other, and gross billings always look bigger. The honest comparison converts both sides to the same thing: what actually reaches you, and what you had to give up to get it.</p>
+
+            <h2>What employment quietly includes</h2>
+            <p>A salary is the visible part of a package. The rest of it only becomes obvious when you no longer have it:</p>
+            <ul>
+                <li><strong>Half your payroll tax</strong> — employers pay roughly 7.65% on top of wages. Self-employment tax makes you responsible for both halves, currently 15.3% on net earnings.</li>
+                <li><strong>Health coverage</strong> — group-rate premiums subsidised by an employer, replaced by individual-market pricing.</li>
+                <li><strong>Retirement matching</strong> — free money that stops when you leave.</li>
+                <li><strong>Paid leave</strong> — holiday, sick days, and public holidays are salary for hours not worked.</li>
+                <li><strong>Income stability</strong> — a bad month is still a paid month. Freelance income is not smoothed.</li>
+                <li><strong>Unemployment and disability protection</strong> — largely unavailable to the self-employed.</li>
+            </ul>
+
+            <h2>What freelancing gives back</h2>
+            <p>The trade is real in both directions, and the advantages are not only lifestyle:</p>
+            <ul>
+                <li><strong>Deductible business expenses</strong> — equipment, software, home office, and professional development come out before tax rather than after.</li>
+                <li><strong>Rate control</strong> — you can raise your price. An employee negotiates once a year at best.</li>
+                <li><strong>Client diversification</strong> — five clients is a more robust income base than one employer, once you have five.</li>
+                <li><strong>Upside</strong> — productivity gains accrue to you rather than to a salary band.</li>
+                <li><strong>Retirement vehicles</strong> — a solo 401(k) or SEP-IRA allows substantially higher contributions than a typical employee plan.</li>
+            </ul>
+
+            <h2>The break-even multiplier</h2>
+            <p>To match a salaried package, freelance billings generally need to land between 1.5× and 2× the salary figure. The lower end applies when your expenses are small and your billable ratio is high; the upper end when you are buying your own health coverage and carrying heavy non-billable overhead.</p>
+            <pre class="lr-formula">break-even billings ≈ salary
+                     + employer payroll tax  (≈ 7.65%)
+                     + benefits you now buy   (health, retirement)
+                     + paid leave equivalent  (holiday + sick days)
+                     + business expenses
+                     ÷ your billable ratio</pre>
+            <p>Run both sides properly before deciding. The comparator above does the arithmetic; the <a href="/calculator">project calculator</a> shows what a specific engagement actually returns, and the <a href="/rates">rate benchmarks by profession</a> show whether the billings you would need are realistic in your field.</p>
+
+            <h2>Frequently asked questions</h2>
+            <div class="lr-faq">
+                <div class="lr-faq-item">
+                    <h3>How much more do I need to earn freelancing to match a salary?</h3>
+                    <p>Typically 1.5× to 2× the salary in gross billings. The multiplier covers the employer half of payroll tax, health insurance, retirement contributions, paid leave, business expenses, and the hours you work but cannot bill. Below about 1.4× you are usually taking a real-terms pay cut.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>Is freelancing worth it financially?</h3>
+                    <p>It depends almost entirely on your billable ratio and your rate. Freelancers who bill 70%+ of their hours at a genuine market rate generally come out ahead, because deductions and rate control compound. Those billing 40–50% at salary-equivalent rates usually do not.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>What benefits do freelancers lose?</h3>
+                    <p>Employer-subsidised health insurance, retirement matching, paid holiday and sick leave, the employer half of payroll taxes, unemployment insurance, and income stability. Some can be replaced — a solo 401(k) allows larger contributions than most employee plans — but they must be priced into your rate.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>Do freelancers pay more tax than employees?</h3>
+                    <p>On the payroll side, yes: self-employment tax covers both the employee and employer halves, currently 15.3% on net earnings, though half of it is deductible against income tax. Against that, freelancers deduct legitimate business expenses that employees cannot. Net outcomes vary — this is a question for an accountant, not a calculator.</p>
+                </div>
+            </div>
+        </section>
+
         <div style="text-align: center; margin-bottom: 5rem;">
             <a href="/calculator" class="btn btn-primary">Analyze a Real Project</a>
         </div>
@@ -303,9 +417,13 @@
                 <div class="footer-links">
                     <a href="/">Home</a><span class="separator">&middot;</span>
                     <a href="/calculator">Calculator</a><span class="separator">&middot;</span>
+                    <a href="/rates">Rates</a><span class="separator">&middot;</span>
                     <a href="/tools">Tools</a><span class="separator">&middot;</span>
+                    <a href="/blog">Blog</a><span class="separator">&middot;</span>
                     <a href="/faq">FAQ</a><span class="separator">&middot;</span>
-                    <a href="/glossary">Glossary</a>
+                    <a href="/glossary">Glossary</a><span class="separator">&middot;</span>
+                    <a href="/methodology">Methodology</a><span class="separator">&middot;</span>
+                    <a href="/about">About</a>
                 </div>
             </div>
         </footer>

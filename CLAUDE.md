@@ -21,10 +21,38 @@ fetch()/auth flows behave better over `http://localhost` than `file://`.
 - `tools.html` — hub/index page linking the single-purpose tools above.
 - `faq.html`, `glossary.html` — SEO content pages (FAQ accordion, term glossary).
 - `blog/` — static blog posts + `blog/index.html` listing page.
+- `rates/` — **generated**, do not hand-edit. 20 profession rate pages (`rates/<slug>-hourly-rate.html`) plus the `rates/index.html` hub. Source of truth is `scripts/rates-data.mjs`; see "Generated pages" below.
+- `about.html`, `methodology.html` — **generated** trust/E-E-A-T pages (who publishes this, how the rate bands and formulas are derived). Every `rates/*` page links to both.
 - `config.js` — runtime config (Supabase URL/anon key, Lemon Squeezy checkout URL, `DEV_MODE_PREMIUM` flag).
-- `sitemap.xml`, `robots.txt` — keep `sitemap.xml` in sync when adding/removing pages.
+- `sitemap.xml` — **generated** by `scripts/build-sitemap.mjs`; never edit by hand. `robots.txt` is hand-maintained.
 - `assets/loomrate-enhance.css` + `assets/loomrate-enhance.js` — **shared visual layer**, linked (via `/assets/...`) on every HTML page right before `</head>`. Loads *after* each page's inline `<style>`, so it overrides the design tokens site-wide. **This file is the source of truth for the colour palette** ("Verdant Capital" — premium near-black + vivid emerald/lime accent + gold secondary; the per-page inline `:root`/`[data-theme="dark"]` amber/navy values are legacy and overridden here). It also adds button sheen, card depth/hover, gradient headings, focus rings, scrollbar, scroll-reveal. For any site-wide *visual or palette* change, edit this file, not every page. Note the `--on-accent` token: text colour for fills on the now-vivid accent (white on light, near-black on dark) — applied to `.btn-primary`/`.calc-tab.active` etc. The JS reveal is defensive (classes are JS-added, never in static HTML) and ignores `calculator.html`. New pages must add the same `<link>`/`<script>` before `</head>`.
 - `assets/loomrate-home.css` + `assets/loomrate-home.js` — **flagship homepage only** (linked just on `index.html`; activated by `<body class="hx-home">`). The dramatic landing experience: sticky glass nav, oversized hero, aurora background, glass "live preview" dashboard, bento features, count-up stats, parallax. All classes are `hx-`-prefixed and scoped under `body.hx-home` so they never leak to other pages. The interactive-preview widget keeps its original `preview_*` IDs (driven by `updatePreview()` in index.html's inline script); `#landing_page` must stay (its fade-out is triggered by `launchApp()`).
+
+## Generated pages (`scripts/`)
+
+The deployed site is still plain static HTML with no build step — but some pages are now **authored via generator scripts and their output is committed**. Node 18+ (`node scripts/<name>.mjs`), no dependencies, nothing to install.
+
+| Script | What it does |
+|---|---|
+| `build-rate-pages.mjs` | Writes all of `rates/` from `rates-data.mjs`. |
+| `build-content-pages.mjs` | Writes `about.html` + `methodology.html`. |
+| `build-sitemap.mjs` | Rewrites `sitemap.xml` by discovering `.html` on disk; `lastmod` comes from each file's last git commit date. |
+| `shell.mjs` | Shared `<head>`, design tokens, header/footer, theme JS for all generated pages. Not run directly. |
+| `rates-data.mjs` | The rate bands and per-profession copy. **Edit this, not the HTML.** |
+| `audit.mjs` | Site-wide SEO/integrity check. Exits non-zero on errors. |
+| `patch-footers.mjs`, `patch-blog-related.mjs`, `patch-tool-content.mjs` | One-shot, **idempotent** patchers that inject shared blocks into the hand-written pages (footer link set, blog related-links, tool-page explainer + FAQ). Safe to re-run; they no-op when the block is already present. |
+
+**Editing rules:** never hand-edit anything under `rates/`, or `about.html` / `methodology.html` / `sitemap.xml` — regenerate instead. To change site-wide styling of generated pages, edit `shell.mjs` then re-run both builders.
+
+After any content change, run:
+
+```bash
+node scripts/build-rate-pages.mjs && node scripts/build-content-pages.mjs
+node scripts/build-sitemap.mjs
+node scripts/audit.mjs        # must print "No errors."
+```
+
+`audit.mjs` is the guardrail worth keeping green — it catches broken internal links, canonical/`<title>` mismatches, duplicate titles or descriptions, invalid JSON-LD, missing pre-paint theme scripts, `data-theme` wrongly placed on `<body>`, brand suffix leaking into an `<h1>`, and any page missing from (or stale in) `sitemap.xml`.
 
 ## Duplicated logic across pages — update consistently
 

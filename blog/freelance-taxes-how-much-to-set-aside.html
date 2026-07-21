@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07080B">
+    <title>Freelance Taxes: How Much to Set Aside | Loomrate</title>
+    <meta name="description"
+        content="A simple framework for how much of every freelance payment to set aside for taxes — self-employment tax, income tax, and quarterly payments.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.loomrate.com/blog/freelance-taxes-how-much-to-set-aside">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.loomrate.com/blog/freelance-taxes-how-much-to-set-aside">
+    <meta property="og:title" content="Freelance Taxes: How Much to Set Aside | Loomrate">
+    <meta property="og:description" content="A simple framework for how much of every freelance payment to set aside for taxes — without overthinking it.">
+    <meta property="og:image" content="https://www.loomrate.com/og-image.png">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Freelance Taxes: How Much to Set Aside | Loomrate">
+    <meta property="twitter:description" content="A simple framework for how much of every freelance payment to set aside for taxes — without overthinking it.">
+    <meta property="twitter:image" content="https://www.loomrate.com/og-image.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+    <link rel="shortcut icon" href="/favicon.ico?v=2" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png?v=2">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicons/favicon-48x48.png?v=2">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicons/favicon-96x96.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "headline": "Freelance Taxes: How Much Should You Set Aside?",
+          "datePublished": "2026-06-28",
+          "dateModified": "2026-06-28",
+          "author": { "@type": "Organization", "name": "Loomrate" },
+          "publisher": { "@type": "Organization", "name": "Loomrate" },
+          "mainEntityOfPage": "https://www.loomrate.com/blog/freelance-taxes-how-much-to-set-aside"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.loomrate.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.loomrate.com/blog" },
+            { "@type": "ListItem", "position": 3, "name": "Freelance Taxes: How Much to Set Aside", "item": "https://www.loomrate.com/blog/freelance-taxes-how-much-to-set-aside" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #f3ede2; --card: #fefcf7; --card-border: rgba(146, 64, 14, 0.09); --card-border-hover: rgba(146, 64, 14, 0.22);
+            --accent: #92400e; --accent-hover: #78350f; --accent-dim: rgba(146, 64, 14, 0.08); --accent-glow: rgba(146, 64, 14, 0.16);
+            --gold: #ca8a04; --text: #451a03; --text-dim: #78350f; --text-muted: #836558; --border: rgba(120, 53, 15, 0.08);
+            --shadow: 0 1px 3px rgba(69, 26, 3, 0.04), 0 4px 16px rgba(69, 26, 3, 0.05);
+            --toggle-bg: rgba(120, 53, 15, 0.06); --sun-display: none; --moon-display: inline;
+        }
+        [data-theme="dark"] {
+            --bg: #0a0d1a; --card: #12162a; --card-border: rgba(249, 115, 22, 0.08); --card-border-hover: rgba(249, 115, 22, 0.20);
+            --accent: #f97316; --accent-hover: #ea580c; --accent-dim: rgba(249, 115, 22, 0.12); --accent-glow: rgba(249, 115, 22, 0.22);
+            --gold: #eab308; --text: #fef3c7; --text-dim: #a8a0b8; --text-muted: #7b7894; --border: rgba(255, 255, 255, 0.05);
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 8px 32px rgba(0, 0, 0, 0.4);
+            --toggle-bg: rgba(255, 255, 255, 0.05); --sun-display: inline; --moon-display: none;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 3.5rem 1.5rem; min-height: 100vh; transition: background-color 0.35s ease, color 0.35s ease; }
+        .container { max-width: 700px; margin: 0 auto; }
+        .breadcrumb-nav { display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .breadcrumb-nav a { color: var(--text-muted); text-decoration: none; }
+        .header-actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .theme-toggle { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: var(--toggle-bg); color: var(--text-dim); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .theme-toggle .icon-sun { display: var(--sun-display); }
+        .theme-toggle .icon-moon { display: var(--moon-display); }
+        .btn { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; font-weight: 600; padding: 0.8rem 1.3rem; border-radius: 8px; cursor: pointer; border: none; text-decoration: none; }
+        .btn-secondary { background: var(--toggle-bg); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 1rem; font-size: 0.8rem; }
+        article h1 { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 600; color: var(--text); line-height: 1.2; margin-bottom: 0.75rem; }
+        .meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+        article h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; color: var(--text); margin: 2rem 0 0.85rem; }
+        article p { color: var(--text-dim); margin-bottom: 1rem; font-size: 1rem; }
+        article ul, article ol { color: var(--text-dim); margin: 0 0 1rem 1.25rem; }
+        article li { margin-bottom: 0.5rem; }
+        article a { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--accent); }
+        .callout { background: var(--card); border: 1px solid var(--card-border); border-left: 3px solid var(--gold); border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; box-shadow: var(--shadow); }
+        .callout p:last-child { margin-bottom: 0; }
+        .disclaimer { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+        .app-footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+        .footer-links { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        .footer-links .separator { color: var(--border); }
+    </style>
+    <!-- Loomrate shared enhancement layer -->
+    <script>
+        /* Apply the saved theme to <html> before first paint to prevent a
+           flash of the wrong theme on load. Site default is dark. */
+        (function () {
+            try {
+                document.documentElement.setAttribute('data-theme',
+                    localStorage.getItem('fpa_theme') === 'light' ? 'light' : 'dark');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="/assets/loomrate-enhance.css">
+    <script src="/assets/loomrate-enhance.js" defer></script>
+</head>
+
+<body>
+    <main class="container">
+        <div class="header-actions">
+            <a href="/blog" class="btn btn-secondary">Blog</a>
+            <a href="/calculator" class="btn btn-secondary">Calculator</a>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5" /></svg>
+            </button>
+        </div>
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span><span>Freelance Taxes</span>
+        </nav>
+
+        <article>
+            <h1>Freelance Taxes: How Much Should You Set Aside?</h1>
+            <div class="meta">June 2026 &middot; 5 min read</div>
+
+            <p>The single most common freelance money mistake isn't undercharging — it's spending money that was never yours to spend. When a $4,000 invoice lands, a big chunk of it already belongs to the tax authorities; you're just holding it for them. Freelancers who don't separate that portion get blindsided at filing time and end up borrowing to pay a bill they could have set aside painlessly all year.</p>
+
+            <p>Here's a simple, no-spreadsheet framework for how much to hold back from every payment.</p>
+
+            <h2>The quick answer: 25–30%</h2>
+            <p>For most full-time freelancers in the US, setting aside <strong>25–30% of every payment</strong> is a safe default. That covers two separate taxes people often forget are stacked on top of each other:</p>
+            <ul>
+                <li><strong>Self-employment tax (~15.3%)</strong> — Social Security and Medicare. As an employee these are split with your employer; as a freelancer you pay both halves yourself.</li>
+                <li><strong>Income tax</strong> — federal, plus state where applicable. This depends on your bracket, deductions, and total income.</li>
+            </ul>
+            <p>If you're in a higher bracket or a high-tax state, lean toward 30–35%. If you're part-time with a low total income, 20% may be enough. When in doubt, set aside slightly too much — a refund is a far better surprise than a shortfall.</p>
+
+            <h2>Set aside from the rate, not the leftovers</h2>
+            <p>The trick that makes this effortless: move the tax portion <em>the moment you get paid</em>, not at the end of the month when the money is already mixed in with rent. The cleanest setup is a separate "taxes" account you never touch. Every time a client pays, transfer 25–30% there and forget it exists.</p>
+            <p>This is also why your <em>quoted</em> rate and your <em>take-home</em> rate are two very different numbers. A $75/hr rate isn't $75 in your pocket — after taxes, platform fees, and unpaid admin time, the real figure can be far lower. Our <a href="/calculator">rate calculator</a> shows that true hourly rate directly, so you're pricing against reality instead of a headline number.</p>
+
+            <div class="callout">
+                <p><strong>Don't guess the quarterly number.</strong> In the US, freelancers generally pay estimated taxes four times a year, not once. Use the <a href="/quarterly-tax-estimator">quarterly tax estimator</a> to turn your expected income into four manageable installments — so each payment is a routine transfer instead of an annual shock.</p>
+            </div>
+
+            <h2>Quarterly payments, briefly</h2>
+            <p>The tax system is pay-as-you-go. If you expect to owe more than a small threshold for the year, you're generally expected to send estimated payments roughly every quarter rather than settling the whole bill in April. Miss them and you can owe an underpayment penalty on top of the tax itself.</p>
+            <p>You don't need to be precise to the dollar — you need to be in the right ballpark and consistent. Estimate your annual income, apply your set-aside percentage, divide by four, and send it on each deadline. If income jumps mid-year, bump the remaining payments up.</p>
+
+            <h2>Lower the bill (legitimately) by tracking expenses</h2>
+            <p>You're taxed on profit, not revenue — so every legitimate business expense you track reduces what you owe. Software subscriptions, hardware, a home-office portion, professional services, and business travel are common write-offs freelancers leave on the table simply because they never recorded them.</p>
+            <p>This is the one area where a dedicated tool pays for itself many times over. Expense-tracking and tax apps that scan your accounts catch deductions you'd forget, and good freelance banking keeps business and personal money cleanly separated from day one.</p>
+
+            <div class="callout">
+                <p><strong>Tools that make this automatic.</strong> See the <a href="/recommended-tools">banking and tax tools we recommend for freelancers</a> — built to separate your business money and surface write-offs without spreadsheet work. <span style="color: var(--text-muted); font-weight: 400;">(Some links are affiliate links.)</span></p>
+            </div>
+
+            <h2>The one-sentence system</h2>
+            <p>Move 25–30% of every payment into a separate account the day it arrives, send a quarterly estimate four times a year, and track your expenses so you're taxed on profit. That's it — do those three things and tax season stops being an emergency.</p>
+
+            <p>For definitions of self-employment tax, effective rate, and other terms, see the <a href="/glossary">pricing glossary</a>.</p>
+
+            <p class="disclaimer">This article is general educational information, not tax or financial advice, and focuses on the US system. Rules, rates, and thresholds change and vary by location and situation — consult a qualified tax professional for your specific circumstances.</p>
+
+            <div class="callout" data-related-block>
+                <p><strong>Plan the tax side properly</strong></p>
+                <ul style="margin: 0.5rem 0 0 1.15rem;">
+                    <li><a href="/quarterly-tax-estimator">Quarterly estimated tax calculator</a></li>
+                    <li><a href="/methodology">How we model tax in the calculators</a></li>
+                    <li><a href="/rates">Rate benchmarks by profession</a></li>
+                    <li><a href="/calculator">True hourly rate calculator</a></li>
+                </ul>
+            </div>
+        </article>
+
+        <footer class="app-footer">
+            <div class="footer-links">
+                <a href="/">Home</a><span class="separator">&middot;</span>
+                <a href="/calculator">Calculator</a><span class="separator">&middot;</span>
+                <a href="/rates">Rates</a><span class="separator">&middot;</span>
+                <a href="/tools">Tools</a><span class="separator">&middot;</span>
+                <a href="/blog">Blog</a><span class="separator">&middot;</span>
+                <a href="/faq">FAQ</a><span class="separator">&middot;</span>
+                <a href="/glossary">Glossary</a><span class="separator">&middot;</span>
+                <a href="/methodology">Methodology</a><span class="separator">&middot;</span>
+                <a href="/about">About</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            localStorage.setItem('fpa_theme', isDark ? 'light' : 'dark');
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('fpa_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        });
+    </script>
+</body>
+
+</html>

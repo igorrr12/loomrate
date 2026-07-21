@@ -2053,19 +2053,23 @@
                     <span class="separator">&middot;</span>
                     <a href="/calculator">Calculator</a>
                     <span class="separator">&middot;</span>
-                    <a href="/faq">FAQ</a>
-                    <span class="separator">&middot;</span>
-                    <a href="/glossary">Glossary</a>
+                    <a href="/rates">Rates</a>
                     <span class="separator">&middot;</span>
                     <a href="/tools">Tools</a>
                     <span class="separator">&middot;</span>
                     <a href="/blog">Blog</a>
                     <span class="separator">&middot;</span>
+                    <a href="/faq">FAQ</a>
+                    <span class="separator">&middot;</span>
+                    <a href="/glossary">Glossary</a>
+                    <span class="separator">&middot;</span>
+                    <a href="/methodology">Methodology</a>
+                    <span class="separator">&middot;</span>
+                    <a href="/about">About</a>
+                    <span class="separator">&middot;</span>
                     <a href="#terms" onclick="showModal('terms', event)">Terms of Use</a>
                     <span class="separator">&middot;</span>
                     <a href="#privacy" onclick="showModal('privacy', event)">Privacy Policy</a>
-                    <span class="separator">&middot;</span>
-                    <a href="#about" onclick="showModal('about', event)">About</a>
                 </div>
             </div>
         </footer>
@@ -2263,11 +2267,11 @@
             } else if (type === 'privacy') {
                 title.innerText = 'Privacy Policy';
                 body.innerHTML = `
-                    <p>Your financial metrics are private, and they should stay that way.</p>
-                    <h4>No Data Collection</h4>
-                    <p>Loomrate does not collect, record, track, transmit, or sell any of your personal information, inputs, or client analytics. There are no databases, analytics trackers, or server-side sync systems integrated into the site.</p>
-                    <h4>Local Storage</h4>
-                    <p>Any project profiles or quote calculations you explicitly save are stored locally inside your browser's private storage database (<code>localStorage</code>). This data remains on your physical machine and can be completely cleared at any time by wiping your browser site data or using the "Clear" function inside the app.</p>
+                    <p>Your financial metrics are private, and they should stay that way. We never sell your data or use third-party advertising trackers.</p>
+                    <h4>Data Privacy & Sync</h4>
+                    <p>By default, Loomrate works locally in your browser. If you choose to create an account and sign in, your email and saved project data are securely stored and synced to our cloud database (Supabase) so you can access them across devices. We use this data only to operate the app and never sell it.</p>
+                    <h4>Local Storage (Guests)</h4>
+                    <p>For guest users, all calculations and saved projects are stored locally inside your browser's private storage database (<code>localStorage</code>). This data remains on your physical machine and can be completely cleared at any time by wiping your browser site data or using the "Clear" function inside the app.</p>
                 `;
             } else if (type === 'about') {
                 title.innerText = 'About Loomrate';
@@ -2275,8 +2279,8 @@
                     <p>Loomrate was built to provide clarity for modern independent consultants, freelancers, and creative developers.</p>
                     <h4>Pricing Clarity</h4>
                     <p>Freelancers frequently set pricing based on gross rates without considering unpaid business admin hours, platform commissions, software licensing, and self-employment taxes. Loomrate exposes the exact take-home rate of every contract, giving you the visibility needed to scale your business profitably.</p>
-                    <h4>Local-First Philosophy</h4>
-                    <p>We believe professional utilities should be fast, private, and permanent. Built with vanilla client-side technologies, Loomrate runs 100% locally in your browser, even when offline.</p>
+                    <h4>Offline-First & Sync</h4>
+                    <p>We believe professional utilities should be fast, private, and accessible. Loomrate works offline using client-side storage, with optional cloud sync to keep your projects backed up and synchronized across devices.</p>
                 `;
             }
 

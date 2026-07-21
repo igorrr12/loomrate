@@ -175,6 +175,22 @@
             header h1 { font-size: 1.7rem; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+        .lr-deep { margin: 3rem 0 2rem; }
+        .lr-deep h2 { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 600; color: var(--text); margin: 2.25rem 0 0.8rem; line-height: 1.25; }
+        .lr-deep h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin: 0 0 0.4rem; }
+        .lr-deep p { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin-bottom: 0.9rem; }
+        .lr-deep ul { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin: 0 0 1rem 1.15rem; }
+        .lr-deep li { margin-bottom: 0.5rem; }
+        .lr-deep a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--accent); }
+        .lr-formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.85; background: var(--input-bg, rgba(0,0,0,0.04)); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; white-space: pre; }
+        .lr-faq { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.75rem 1.9rem; box-shadow: var(--shadow); }
+        .lr-faq-item { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
+        .lr-faq-item:first-child { padding-top: 0; }
+        .lr-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .lr-faq-item p { margin: 0; font-size: 0.94rem; }
+        .lr-disclaimer { font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.75rem; }
+        @media (max-width: 640px) { .lr-faq { padding: 1.3rem 1.15rem; } .lr-formula { font-size: 0.74rem; } }
     </style>
     <!-- Loomrate shared enhancement layer -->
     <script>
@@ -191,6 +207,47 @@
     </script>
     <link rel="stylesheet" href="/assets/loomrate-enhance.css">
     <script src="/assets/loomrate-enhance.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://www.loomrate.com/salary-to-hourly#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What hourly rate is equivalent to an $80,000 salary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The naive conversion is $38.46/hour ($80,000 ÷ 2,080). As a freelancer targeting the same take-home you would typically need $60–$75/hour, because you are covering your own payroll taxes, benefits, unpaid time off, and non-billable hours. The exact figure depends on your expenses and how much of your week is billable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many hours are in a work year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2,080 is the standard full-time figure — 52 weeks at 40 hours. It is useful for salary comparisons but misleading for freelancers, who typically work 46–48 weeks and can only bill 60–75% of those hours once admin, sales, and unpaid revisions are removed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much more should a contractor charge than an employee earns?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A common rule of thumb is 1.5× to 2× the equivalent hourly salary. The multiplier covers the employer half of payroll tax, health insurance, retirement contributions, paid leave, equipment, and unpaid gaps between contracts. Fields with heavy non-billable overhead sit at the upper end."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert an hourly rate back to a salary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and this calculator does both. Converting freelance-to-salary is the more useful direction when weighing a job offer: multiply your billable hours by your rate, subtract business expenses, then remember the salary figure comes with benefits your freelance income has to buy separately."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
@@ -279,6 +336,61 @@
             <p>This conversion is a straight-line gross calculation — it doesn't account for self-employment tax, platform commissions, unpaid admin hours, or business overhead that a freelancer carries but an employee doesn't. If you're sizing up a freelance rate against a salaried offer, run the numbers through the <a href="/calculator">full Loomrate rate calculator</a> to see your real net hourly rate, or use the <a href="/freelance-vs-employee">freelance vs. employee comparator</a> for a side-by-side total-compensation view.</p>
         </div>
 
+
+        <section class="lr-deep" data-deep-content>
+            <h2>Why "salary ÷ 2,080" gives you the wrong number</h2>
+            <p>The standard conversion divides an annual salary by 2,080 — 52 weeks at 40 hours. It is the right arithmetic for an employee and the wrong arithmetic for a freelancer, because it silently assumes two things that are only true of employment: that every one of those hours is paid, and that the salary is the whole of what the job costs.</p>
+            <p>Neither holds when you work for yourself. Nobody pays you for the Tuesday you spent writing proposals, and your rate has to cover the costs an employer would otherwise absorb on your behalf. The gap between the two is not a rounding error — it is routinely 50–90% of the headline figure.</p>
+
+            <h2>What an employer pays that a salary figure never shows</h2>
+            <p>A $90,000 salary does not cost an employer $90,000. On top of it they typically carry:</p>
+            <ul>
+                <li><strong>The employer half of payroll taxes</strong> — roughly 7.65% of wages in the US. As a freelancer you pay both halves through self-employment tax.</li>
+                <li><strong>Health insurance</strong> — often the single largest line, and one you now buy at individual-market prices rather than group rates.</li>
+                <li><strong>Retirement contributions</strong> — any match disappears entirely when you leave employment.</li>
+                <li><strong>Paid time off</strong> — holiday, sick days, and public holidays are paid salary for hours not worked. Freelance equivalents are unpaid.</li>
+                <li><strong>Equipment, software, and workspace</strong> — provided at work, bought by you when freelance.</li>
+                <li><strong>Downtime between projects</strong> — an employee is paid in a quiet week. A freelancer is not.</li>
+            </ul>
+            <p>This is why a straight salary-to-hourly conversion is a floor, not a target. To match the real value of a salaried package, most freelancers need a rate somewhere between 1.5× and 2× the naive hourly conversion — more if the field carries high non-billable overhead.</p>
+
+            <h2>A worked example</h2>
+            <p>Take a $90,000 salary. The naive conversion gives $43.27/hour. Now recalculate it as a freelancer targeting the same take-home:</p>
+            <pre class="lr-formula">naive:      $90,000 ÷ 2,080 hrs            = $43.27/hr
+
+realistic:  weeks actually worked            = 46  (6 weeks off)
+            hours per week                   = 40
+            non-billable share               = 30%
+            billable hours                   = 46 × 40 × 0.70 = 1,288
+
+            business expenses                = $6,000
+            required billings                = $90,000 + $6,000 = $96,000
+
+            rate                             = $96,000 ÷ 1,288 = $74.53/hr</pre>
+            <p>That is a 72% difference on identical take-home, before adding anything for the benefits the salary included. It is also why freelancers who price off salary benchmarks tend to end up working more for less — the benchmark was never measuring the same thing.</p>
+            <p>For a project-level view that also accounts for platform commission and scope creep, run a real engagement through the <a href="/calculator">full rate calculator</a>, or compare the two arrangements directly with the <a href="/freelance-vs-employee">freelance vs. employee comparator</a>.</p>
+
+            <h2>Frequently asked questions</h2>
+            <div class="lr-faq">
+                <div class="lr-faq-item">
+                    <h3>What hourly rate is equivalent to an $80,000 salary?</h3>
+                    <p>The naive conversion is $38.46/hour ($80,000 ÷ 2,080). As a freelancer targeting the same take-home you would typically need $60–$75/hour, because you are covering your own payroll taxes, benefits, unpaid time off, and non-billable hours. The exact figure depends on your expenses and how much of your week is billable.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>How many hours are in a work year?</h3>
+                    <p>2,080 is the standard full-time figure — 52 weeks at 40 hours. It is useful for salary comparisons but misleading for freelancers, who typically work 46–48 weeks and can only bill 60–75% of those hours once admin, sales, and unpaid revisions are removed.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>How much more should a contractor charge than an employee earns?</h3>
+                    <p>A common rule of thumb is 1.5× to 2× the equivalent hourly salary. The multiplier covers the employer half of payroll tax, health insurance, retirement contributions, paid leave, equipment, and unpaid gaps between contracts. Fields with heavy non-billable overhead sit at the upper end.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>Can I convert an hourly rate back to a salary?</h3>
+                    <p>Yes, and this calculator does both. Converting freelance-to-salary is the more useful direction when weighing a job offer: multiply your billable hours by your rate, subtract business expenses, then remember the salary figure comes with benefits your freelance income has to buy separately.</p>
+                </div>
+            </div>
+        </section>
+
         <div style="text-align: center; margin-bottom: 5rem;">
             <a href="/calculator" class="btn btn-primary">Get My True Hourly Rate</a>
         </div>
@@ -292,9 +404,13 @@
                 <div class="footer-links">
                     <a href="/">Home</a><span class="separator">&middot;</span>
                     <a href="/calculator">Calculator</a><span class="separator">&middot;</span>
+                    <a href="/rates">Rates</a><span class="separator">&middot;</span>
                     <a href="/tools">Tools</a><span class="separator">&middot;</span>
+                    <a href="/blog">Blog</a><span class="separator">&middot;</span>
                     <a href="/faq">FAQ</a><span class="separator">&middot;</span>
-                    <a href="/glossary">Glossary</a>
+                    <a href="/glossary">Glossary</a><span class="separator">&middot;</span>
+                    <a href="/methodology">Methodology</a><span class="separator">&middot;</span>
+                    <a href="/about">About</a>
                 </div>
             </div>
         </footer>

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Nothing on this site is gated from crawlers — the calculators run
+# client-side and every page is meant to be indexable.
+
 Sitemap: https://www.loomrate.com/sitemap.xml

@@ -178,6 +178,22 @@
             header h1 { font-size: 1.6rem; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+        .lr-deep { margin: 3rem 0 2rem; }
+        .lr-deep h2 { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 600; color: var(--text); margin: 2.25rem 0 0.8rem; line-height: 1.25; }
+        .lr-deep h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin: 0 0 0.4rem; }
+        .lr-deep p { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin-bottom: 0.9rem; }
+        .lr-deep ul { color: var(--text-dim); font-size: 0.96rem; line-height: 1.7; margin: 0 0 1rem 1.15rem; }
+        .lr-deep li { margin-bottom: 0.5rem; }
+        .lr-deep a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--accent); }
+        .lr-formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; line-height: 1.85; background: var(--input-bg, rgba(0,0,0,0.04)); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 8px; padding: 1rem 1.15rem; margin: 1rem 0 1.25rem; color: var(--text); overflow-x: auto; white-space: pre; }
+        .lr-faq { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.75rem 1.9rem; box-shadow: var(--shadow); }
+        .lr-faq-item { border-bottom: 1px solid var(--border); padding: 1.1rem 0; }
+        .lr-faq-item:first-child { padding-top: 0; }
+        .lr-faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .lr-faq-item p { margin: 0; font-size: 0.94rem; }
+        .lr-disclaimer { font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.75rem; }
+        @media (max-width: 640px) { .lr-faq { padding: 1.3rem 1.15rem; } .lr-formula { font-size: 0.74rem; } }
     </style>
     <!-- Loomrate shared enhancement layer -->
     <script>
@@ -194,6 +210,47 @@
     </script>
     <link rel="stylesheet" href="/assets/loomrate-enhance.css">
     <script src="/assets/loomrate-enhance.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://www.loomrate.com/quarterly-tax-estimator#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much should I set aside for freelance taxes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many US freelancers reserve 25–30% of net income, covering self-employment tax plus federal and state income tax. The right figure depends on your bracket, state, deductions, and entity structure, so treat any percentage as a starting estimate and confirm it with an accountant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I miss a quarterly payment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The IRS can charge an underpayment penalty, calculated as interest on the amount that was due and unpaid from the due date. It applies even if you pay the full balance at filing. Meeting a safe harbour threshold across your instalments is what prevents it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the self-employment tax rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "15.3% — 12.4% for Social Security and 2.9% for Medicare — applied to 92.35% of net self-employment earnings. The Social Security portion stops at an annual wage base that changes yearly; Medicare has no cap. Half of the self-employment tax is deductible against income tax."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to pay estimated taxes in my first year freelancing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generally yes, if you expect to owe $1,000 or more. The prior-year safe harbour is less helpful in a first year with little or no prior self-employment income, so first-year freelancers usually work from the 90%-of-current-year test and reserve conservatively."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
@@ -264,6 +321,67 @@
             <p>No employer withholds tax from a freelancer's income, so the responsibility — and the cash-flow risk — falls on you. Splitting your estimated annual tax burden into four installments and setting that amount aside from every payment (rather than scrambling at filing time) is the single most reliable way to avoid an unpleasant surprise. Pair this with the <a href="/calculator">main rate calculator</a>'s tax reserve field to bake this directly into every quote you send.</p>
         </div>
 
+
+        <section class="lr-deep" data-deep-content>
+            <h2>How US quarterly estimated taxes work</h2>
+            <p>Employees have tax withheld from every paycheque. Nobody withholds anything from a client payment, so the US system asks the self-employed to pay as they go, in four instalments across the year. Miss them and you can owe an underpayment penalty even if you settle the full bill at filing.</p>
+            <p>Generally you are expected to make estimated payments if you expect to owe $1,000 or more for the year after any withholding and credits.</p>
+
+            <h2>Self-employment tax, specifically</h2>
+            <p>This is the part that surprises people leaving employment. Self-employment tax is 15.3% — 12.4% for Social Security plus 2.9% for Medicare — and it is separate from income tax. As an employee you only ever saw half of it; your employer paid the rest. Now you pay both halves.</p>
+            <ul>
+                <li>It applies to <strong>92.35% of your net self-employment earnings</strong>, not your gross revenue.</li>
+                <li>The Social Security portion applies only up to an annual wage base that changes each year — check the current IRS figure.</li>
+                <li>The Medicare portion has no cap, and an additional Medicare tax applies above certain income thresholds.</li>
+                <li>You can <strong>deduct half of your self-employment tax</strong> when calculating income tax, which softens the effective rate.</li>
+            </ul>
+            <p>Between self-employment tax and federal and state income tax, many US freelancers land somewhere around 25–30% effective — but the spread is wide, and your situation may sit well outside it.</p>
+
+            <h2>Safe harbour: how to avoid a penalty</h2>
+            <p>You do not have to predict your income perfectly. The safe harbour rules mean you avoid an underpayment penalty if you pay at least one of the following across your four instalments:</p>
+            <ul>
+                <li><strong>90% of the tax you owe for the current year</strong>, or</li>
+                <li><strong>100% of the total tax shown on your prior year return</strong> — rising to <strong>110%</strong> if your prior-year adjusted gross income was above $150,000.</li>
+            </ul>
+            <p>The prior-year figure is the easier target because it is a known number. In a year when income is climbing sharply, paying to the prior-year safe harbour and reserving the difference is a common approach — you stay penalty-free and settle the balance at filing.</p>
+
+            <h2>When payments are due</h2>
+            <p>US estimated payments are due four times a year, in mid-April, mid-June, mid-September, and mid-January of the following year. The exact dates shift when they fall on a weekend or holiday, and the quarters are not equal lengths — the second "quarter" covers only two months.</p>
+            <p>Set the money aside as it arrives rather than at the deadline. A separate account that receives your reserve percentage from every client payment is the single most effective habit here, because the money is never available to spend in the first place.</p>
+
+            <h2>Reserving from every payment</h2>
+            <p>The practical version of all this is a percentage, applied on receipt:</p>
+            <pre class="lr-formula">every client payment  →  move (reserve %) to a separate account
+                      →  spend only what remains
+
+reserve % ≈ self-employment tax
+            + federal income tax bracket
+            + state income tax (if applicable)
+            − deductions you are confident of</pre>
+            <p>Estimate the percentage with the calculator above, then check it against reality once a quarter. For where the tax reserve fits into overall project profitability, see the <a href="/calculator">full rate calculator</a>, or read the walkthrough in <a href="/blog/freelance-taxes-how-much-to-set-aside">how much to set aside for freelance taxes</a>.</p>
+
+            <h2>Frequently asked questions</h2>
+            <div class="lr-faq">
+                <div class="lr-faq-item">
+                    <h3>How much should I set aside for freelance taxes?</h3>
+                    <p>Many US freelancers reserve 25–30% of net income, covering self-employment tax plus federal and state income tax. The right figure depends on your bracket, state, deductions, and entity structure, so treat any percentage as a starting estimate and confirm it with an accountant.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>What happens if I miss a quarterly payment?</h3>
+                    <p>The IRS can charge an underpayment penalty, calculated as interest on the amount that was due and unpaid from the due date. It applies even if you pay the full balance at filing. Meeting a safe harbour threshold across your instalments is what prevents it.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>What is the self-employment tax rate?</h3>
+                    <p>15.3% — 12.4% for Social Security and 2.9% for Medicare — applied to 92.35% of net self-employment earnings. The Social Security portion stops at an annual wage base that changes yearly; Medicare has no cap. Half of the self-employment tax is deductible against income tax.</p>
+                </div>
+                <div class="lr-faq-item">
+                    <h3>Do I have to pay estimated taxes in my first year freelancing?</h3>
+                    <p>Generally yes, if you expect to owe $1,000 or more. The prior-year safe harbour is less helpful in a first year with little or no prior self-employment income, so first-year freelancers usually work from the 90%-of-current-year test and reserve conservatively.</p>
+                </div>
+            </div>
+            <p class="lr-disclaimer"><strong>Not tax advice.</strong> Loomrate performs arithmetic on figures you supply. US tax rules change, and your liability depends on your state, entity structure, deductions, and circumstances. Verify current rates and deadlines with the IRS and confirm your position with a qualified accountant.</p>
+        </section>
+
         <div style="text-align: center; margin-bottom: 5rem;">
             <a href="/calculator" class="btn btn-primary">Build Tax Reserve Into My Rate</a>
         </div>
@@ -277,9 +395,13 @@
                 <div class="footer-links">
                     <a href="/">Home</a><span class="separator">&middot;</span>
                     <a href="/calculator">Calculator</a><span class="separator">&middot;</span>
+                    <a href="/rates">Rates</a><span class="separator">&middot;</span>
                     <a href="/tools">Tools</a><span class="separator">&middot;</span>
+                    <a href="/blog">Blog</a><span class="separator">&middot;</span>
                     <a href="/faq">FAQ</a><span class="separator">&middot;</span>
-                    <a href="/glossary">Glossary</a>
+                    <a href="/glossary">Glossary</a><span class="separator">&middot;</span>
+                    <a href="/methodology">Methodology</a><span class="separator">&middot;</span>
+                    <a href="/about">About</a>
                 </div>
             </div>
         </footer>

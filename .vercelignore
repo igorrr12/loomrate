@@ -1,0 +1,7 @@
+# Authoring/build tooling — the generated HTML is committed, the generators
+# themselves don't need to ship to the CDN.
+scripts/
+docs/
+.claude/
+.iconbuild/
+CLAUDE.md
